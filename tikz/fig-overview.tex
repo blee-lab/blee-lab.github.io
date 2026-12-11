@@ -1,0 +1,115 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{ispl-tikz}
+% Research overview: one scene per network layer (left), the matching research thrust (middle),
+% and the learning methods that control all layers (bottom band and right-hand bus).
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\def\W{10.6}
+% ------------------------------------------------------------------ layer bands
+\shade[top color=deep!95!black,bottom color=navy!75] (0,8.0) rectangle (\W,10.0);
+\shade[top color=ice!90,bottom color=ice!45] (0,5.7) rectangle (\W,8.0);
+\fill[mist] (0,3.1) rectangle (\W,5.7);
+\shade[top color=sky!55,bottom color=deep!80] (0,0.4) rectangle (\W,3.1);
+\fill[gold!22!fog] (0,0.4) -- (0,0.72) .. controls (2,0.92) and (3.6,0.6) .. (5.3,0.76)
+      .. controls (7,0.92) and (8.6,0.6) .. (\W,0.78) -- (\W,0.4) -- cycle;
+\draw[white,line width=1pt,decorate,decoration={snake,amplitude=0.7pt,segment length=6pt}] (0,3.1) -- (\W,3.1);
+\pgfmathsetseed{7}
+\foreach \k in {1,...,38}{\fill[white,opacity=0.55] ({0.1+rnd*(\W-0.2)},{8.1+rnd*1.8}) circle ({0.012+0.02*rnd});}
+\draw[white,opacity=0.45,line width=0.8pt,dash pattern=on 5pt off 4pt] (0.2,8.2) .. controls (3,9.85) and (7.6,9.85) .. (10.4,8.2);
+
+% ------------------------------------------------------------------ SPACE
+\pic[scale=0.68] at (2.45,9.15) {satellite};
+\pic[scale=0.68] at (8.1,9.2) {satellite};
+\draw[link=gold,line width=1pt] (2.47,8.78) -- (2.55,7.62);
+\draw[link=gold,line width=1pt] (8.13,8.82) -- (9.62,3.72);
+
+% ------------------------------------------------------------------ AIR
+\draw[navy!55,line width=0.7pt,dash pattern=on 2.5pt off 2pt] (1.25,7.2) -- (2.55,7.3) -- (1.9,6.42) -- cycle;
+\pic[scale=0.8] at (1.25,7.2) {uav};
+\pic[scale=0.8] at (2.55,7.3) {uav};
+\pic[scale=0.8] at (1.9,6.42) {uav};
+\pic[scale=0.85] at (5.4,7.3) {uav};
+\draw[slate,line width=0.7pt] (5.4,7.18) -- (5.4,6.92);
+\pic[scale=0.95] at (5.4,6.76) {ris};
+
+% ------------------------------------------------------------------ GROUND
+% massive IoT links (drawn first so the device icons sit on top)
+\foreach \x/\y in {0.8/5.15, 2.55/5.32, 1.25/4.3, 0.75/3.55, 2.35/3.75}
+  \draw[gold!80!amber,line width=0.75pt] (4.0,4.85) -- (\x,\y);
+\pic[scale=1.15] at (0.8,5.15) {iot=teal};
+\pic[scale=1.15] at (2.55,5.32) {iot=coral};
+\pic[scale=1.15] at (1.25,4.3) {iot=sky};
+\pic[scale=1.15] at (0.75,3.55) {iot=coral};
+\pic[scale=1.15] at (2.35,3.75) {iot=teal};
+\pic[scale=0.95] at (4.3,3.12) {bs};
+\pic[scale=0.95] at (5.65,3.12) {building};
+\pic[scale=1.15] at (6.8,3.15) {user=slate};
+\pic[scale=1.05] at (9.62,3.13) {car=coral};
+% UAV-RIS detour around the blocking building
+\draw[amber!90!coral,line width=1.1pt] (4.6,5.08) -- (5.22,6.58);
+\draw[flow=amber!90!coral,line width=1.1pt] (5.58,6.58) -- (6.76,3.92);
+
+\node[lblsm,anchor=west] at (2.8,6.45) {UAV swarm};
+\node[lblsm,anchor=west] at (5.95,6.78) {UAV-RIS};
+\node[lblsm,anchor=west] at (1.05,3.27) {massive IoT};
+% ------------------------------------------------------------------ SEA
+\pic[scale=1.0] at (3.25,3.12) {buoy};
+\pic[scale=0.9] at (8.2,3.12) {ship};
+\pic[scale=0.95] at (2.4,2.05) {auv};
+\pic[scale=0.95] at (6.35,1.55) {auv};
+\pic at (4.65,0.8) {seasensor};
+\pic at (8.9,0.78) {seasensor};
+\pic at (9.65,0.8) {seasensor};
+\draw[wave=white] (3.2,2.86) -- (2.62,2.42);
+\draw[wave=white] (2.95,1.98) -- (5.45,1.62);
+\draw[wave=white] (8.0,2.86) -- (6.52,1.9);
+\fill[teal!70,opacity=0.55] (6.8,1.6) -- (8.95,1.32) -- (8.85,1.02) -- cycle;
+\draw[link=gold!90!amber,line width=0.9pt] (2.3,1.78) .. controls (2.6,1.05) and (3.8,1.05) .. (4.48,1.18);
+
+% ------------------------------------------------------------------ thrust column
+\foreach \y in {8.0,5.7,3.1} \draw[fog,line width=0.8pt] (\W,\y) -- (15.85,\y);
+\tikzset{thrust/.style={anchor=west,text width=4.55cm,align=left,draw=#1,fill=white,rounded corners=3pt,
+    line width=0.8pt,inner xsep=6pt,inner ysep=4pt,font=\small,text=ink}}
+\newcommand{\thrusttag}[5]{% y, colour, layer, title, details
+  \node[thrust=#2] (t#3) at (10.95,#1) {{\footnotesize\bfseries\color{#2}#3}\\[1pt]{\bfseries #4}\\{\color{slate}#5}};
+  \draw[#2,line width=2.6pt] ([xshift=0.6pt,yshift=-3pt]t#3.north west) -- ([xshift=0.6pt,yshift=3pt]t#3.south west);}
+\thrusttag{9.0}{navy}{SPACE}{Delay--Doppler waveforms}{OTFS, chirp (CSS), LEO PNT}
+\thrusttag{6.85}{sky!70!navy}{AIR}{UAV networks}{UAV-RIS, SWIPT, beam tracking}
+\thrusttag{4.4}{amber!90!coral}{GROUND}{Massive \& XL-MIMO}{massive IoT, energy efficiency}
+\thrusttag{1.75}{teal}{SEA}{Underwater networks}{acoustic \& optical, multi-AUV}
+
+% ------------------------------------------------------------------ network intelligence
+\fill[violet!6,draw=violet!45,line width=0.8pt,rounded corners=5pt] (0,-2.45) rectangle (15.85,-0.2);
+\node[anchor=north west,font=\footnotesize\bfseries,text=violet] at (0.25,-0.33) {NETWORK INTELLIGENCE};
+\node[anchor=north east,font=\small\itshape,text=violet] at (15.6,-0.33) {learning-driven control of every layer};
+% neural-network icon
+\begin{scope}[shift={(1.15,-1.5)}]
+  \foreach \i in {0,1,2} \foreach \j in {0,1,2,3} \draw[violet!40,line width=0.4pt] (-0.6,{0.36*(\i-1)}) -- (0,{0.3*(\j-1.5)});
+  \foreach \j in {0,1,2,3} \foreach \k in {0,1} \draw[violet!40,line width=0.4pt] (0,{0.3*(\j-1.5)}) -- (0.6,{0.36*(\k-0.5)});
+  \foreach \i in {0,1,2} \fill[white,draw=violet,line width=0.7pt] (-0.6,{0.36*(\i-1)}) circle (0.075);
+  \foreach \j in {0,1,2,3} \fill[white,draw=violet,line width=0.7pt] (0,{0.3*(\j-1.5)}) circle (0.075);
+  \foreach \k in {0,1} \fill[white,draw=violet,line width=0.7pt] (0.6,{0.36*(\k-0.5)}) circle (0.075);
+\end{scope}
+\node[anchor=west,text width=5.6cm,align=left,font=\small,text=ink] at (2.15,-1.5)
+  {{\bfseries AI-native physical layer}\\{\color{slate}DL receivers, AMC, beamforming, localization, federated learning}};
+\draw[violet!30,line width=0.8pt] (7.95,-0.85) -- (7.95,-2.1);
+% two-qubit circuit icon
+\begin{scope}[shift={(8.35,-1.5)}]
+  \foreach \q in {0.22,-0.22} \draw[violet,line width=0.7pt] (0,\q) -- (1.75,\q);
+  \foreach \q in {0.22,-0.22} \node[draw=violet,fill=white,line width=0.7pt,minimum width=0.42cm,minimum height=0.3cm,inner sep=0pt,font=\scriptsize,text=violet] at (0.42,\q) {$R$};
+  \fill[violet] (0.95,0.22) circle (0.05);
+  \draw[violet,line width=0.7pt] (0.95,0.22) -- (0.95,-0.33);
+  \draw[violet,line width=0.7pt,fill=white] (0.95,-0.22) circle (0.11);
+  \draw[violet,line width=0.6pt] (0.84,-0.22) -- (1.06,-0.22);
+  \foreach \q in {0.22,-0.22}{
+    \node[draw=violet,fill=white,line width=0.7pt,minimum width=0.42cm,minimum height=0.3cm,inner sep=0pt] (m) at (1.45,\q) {};
+    \draw[violet,line width=0.5pt] ($(m.center)+(-0.12,-0.06)$) arc[start angle=160,end angle=20,radius=0.13];
+    \draw[violet,line width=0.5pt] ($(m.center)+(0,-0.08)$) -- ++(0.1,0.13);}
+\end{scope}
+\node[anchor=west,text width=5.3cm,align=left,font=\small,text=ink] at (10.35,-1.5)
+  {{\bfseries Quantum machine learning}\\{\color{slate}quantum RL for resource allocation and UAV control}};
+% control bus to every layer (orthogonal routing)
+\draw[violet!70,line width=1.1pt] (15.85,-0.85) -- (16.25,-0.85) -- (16.25,9.0);
+\foreach \t in {SPACE,AIR,GROUND,SEA} \draw[flow=violet!70,line width=1.1pt] (16.25,0 |- t\t.east) -- (t\t.east);
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,63 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{ispl-tikz}
+% Hybrid quantum-classical reinforcement learning for a UAV-assisted network (orthogonal connectors only).
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\tikzset{gate/.style={draw=violet,fill=violet!8,line width=0.7pt,minimum height=0.42cm,inner sep=1pt,font=\footnotesize,text=ink},
+         egate/.style={draw=sky!80!navy,fill=sky!10,line width=0.7pt,minimum height=0.42cm,minimum width=1.08cm,inner sep=1pt,font=\footnotesize,text=ink}}
+% ------------------------------------------------------------------ boxes
+\fill[sky!7,draw=sky!80!navy,line width=0.9pt,rounded corners=5pt] (0,0.9) rectangle (3.7,6.4);
+\node[font=\normalsize\bfseries,text=navy] at (1.85,6.0) {Wireless environment};
+\node[note] at (1.85,5.55) {UAV-assisted network};
+\fill[violet!4,draw=violet!70,line width=0.9pt,rounded corners=5pt] (5.0,0.9) rectangle (16.2,6.4);
+\node[ptitle,text=violet] at (5.2,6.0) {Hybrid quantum--classical RL agent};
+
+% ------------------------------------------------------------------ environment scene
+\draw[gold!80!amber,line width=1pt] (0.95,2.45) -- (1.75,4.35);
+\foreach \x/\y in {2.2/1.95,3.05/2.15,3.0/3.25} \draw[link=gold!80!amber] (1.95,4.35) -- (\x,\y);
+\pic[scale=0.5] at (0.8,1.35) {bs};
+\pic[scale=0.95] at (1.9,4.55) {uav};
+\pic[scale=1.15] at (2.2,1.45) {user=slate};
+\pic[scale=1.15] at (3.05,1.65) {user=slate};
+\pic[scale=1.15] at (3.0,3.1) {iot=teal};
+
+% ------------------------------------------------------------------ variational quantum circuit
+\foreach \q [count=\n] in {4.9,4.3,3.7,3.1}{
+  \node[lbl,anchor=east] at (6.9,\q) {$|0\rangle$};
+  \draw[ink!70,line width=0.7pt] (6.95,\q) -- (12.45,\q);
+  \node[egate] at (7.8,\q) {R\textsubscript{y}(\textit{s}\textsubscript{\n})};
+  \node[gate,minimum width=0.86cm] at (9.05,\q) {R\textsubscript{y}(\vth)};
+  \node[gate,minimum width=0.86cm] at (10.05,\q) {R\textsubscript{z}(\vth)};
+  \node[draw=ink!80,fill=white,line width=0.7pt,minimum width=0.5cm,minimum height=0.42cm,inner sep=0pt] (m\n) at (12.1,\q) {};
+  \draw[ink!80,line width=0.6pt] ($(m\n.center)+(-0.15,-0.07)$) arc[start angle=160,end angle=20,radius=0.16];
+  \draw[ink!80,line width=0.6pt] ($(m\n.center)+(0,-0.1)$) -- ++(0.12,0.17);
+}
+\foreach \x/\a/\b in {10.75/4.9/4.3,11.05/4.3/3.7,11.35/3.7/3.1}{
+  \fill[ink] (\x,\a) circle (0.055);
+  \draw[ink,line width=0.7pt] (\x,\a) -- (\x,{\b-0.12});
+  \draw[ink,line width=0.7pt,fill=white] (\x,\b) circle (0.12);
+  \draw[ink,line width=0.6pt] (\x-0.12,\b) -- (\x+0.12,\b);
+}
+\draw[violet,line width=0.9pt,dash pattern=on 4pt off 2.5pt,rounded corners=3pt] (8.47,2.72) rectangle (11.62,5.25);
+\node[font=\small,text=sky!70!navy] at (7.72,5.5) {encoding};
+\node[font=\small,text=violet] at (10.25,5.5) {variational layer $\times L$};
+\node[note] at (12.1,2.55) {measure};
+
+% ------------------------------------------------------------------ classical parts
+\node[block=violet,minimum width=2.9cm,minimum height=1.25cm] (qv) at (14.45,4.0) {\bfseries Q-values\\[1pt]from $\langle Z_i\rangle$};
+\node[block=amber,minimum width=4.0cm,minimum height=0.95cm] (opt) at (10.05,1.62) {classical optimizer\\(parameter-shift gradients)};
+
+% ------------------------------------------------------------------ connectors (orthogonal)
+\draw[flow] (3.7,4.0) -- (6.25,4.0);
+\node[lbl,anchor=south] at (4.35,4.05) {state \textit{s}\textsubscript{t}};
+\draw[flow] (12.45,4.0) -- (qv.west);
+\draw[flow] (qv.south) |- (opt.east);
+\node[lbl,anchor=west] at (14.55,2.45) {TD loss};
+\draw[flow=violet] (opt.north) -- (10.05,2.72);
+\node[font=\small,text=violet,anchor=east] at (9.95,2.4) {update \vth};
+\draw[flow] (3.7,1.62) -- (opt.west);
+\node[lbl,anchor=south] at (6.4,1.67) {reward \textit{r}\textsubscript{t}};
+\draw[flow] (qv.east) -- (16.65,4.0) -- (16.65,0.45) -- (1.85,0.45) -- (1.85,0.9);
+\node[lbl,anchor=north] at (9.25,0.38) {action \textit{a}\textsubscript{t}: transmit power, beam, UAV trajectory, spectrum};
+\end{tikzpicture}
+\end{document}

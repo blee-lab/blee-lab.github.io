@@ -1,0 +1,68 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{ispl-tikz}
+% AI-native physical layer: preprocessing, a shared deep encoder with task heads, and federated training
+% (all connectors use orthogonal routing).
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\tikzset{inb/.style={block=sky,minimum width=2.8cm,minimum height=1.0cm,text width=2.65cm},
+         preb/.style={block=teal,minimum width=2.4cm,minimum height=1.0cm,text width=2.25cm},
+         sub/.style={draw=violet!70,fill=white,rounded corners=2.5pt,line width=0.7pt,minimum width=4.45cm,text width=4.35cm,
+                     align=center,minimum height=0.6cm,font=\small,text=ink},
+         head/.style={block=#1,minimum width=5.4cm,minimum height=0.66cm,text width=5.25cm}}
+% ------------------------------------------------------------------ inputs and preprocessing
+\node[caps,anchor=south] at (1.4,6.85) {INPUTS};
+\node[inb] (iq)   at (1.4,6.2) {IQ samples};
+\node[inb] (csi)  at (1.4,4.8) {pilots / CSI};
+\node[inb] (side) at (1.4,3.4) {side information\\(GNSS, sensing)};
+\node[preb] (den) at (4.75,6.2) {DL denoising};
+\node[preb] (fil) at (4.75,4.8) {adaptive CSI\\filtering};
+
+% ------------------------------------------------------------------ shared encoder
+\fill[violet!6,draw=violet!80,line width=0.9pt,rounded corners=5pt] (6.65,2.85) rectangle (11.98,7.2);
+\node[font=\small\bfseries,text=violet] at (9.3,6.83) {shared deep encoder};
+\node[sub] (e1) at (9.05,6.2) {MIMO-aware patching};
+\node[sub] (e2) at (9.05,5.3) {spatial--spectral encoding};
+\node[sub] (e3) at (9.05,4.4) {multi-head attention};
+\node[sub] (e4) at (9.05,3.5) {feed-forward};
+\foreach \a/\b in {e1/e2,e2/e3,e3/e4} \draw[-{Stealth[length=1.8mm]},violet!80,line width=0.8pt] (\a) -- (\b);
+\draw[decorate,decoration={brace,amplitude=4pt},violet!80,line width=0.7pt] (11.4,4.72) -- (11.4,3.18)
+  node[midway,right=3pt,font=\small,text=violet] {$\times N$};
+
+% ------------------------------------------------------------------ task heads
+\node[caps,anchor=south] at (15.65,6.85) {TASK HEADS};
+\foreach \y/\col/\t in {6.45/coral/modulation classification (AMC),
+                       5.6/amber/channel estimation (XL-MIMO),
+                       4.75/gold/beamforming and beam prediction,
+                       3.9/leaf/localization and sensing (ISAC),
+                       3.05/teal/MIMO-NOMA signal detection}
+  \node[head=\col] at (15.65,\y) {\t};
+
+% ------------------------------------------------------------------ connectors (orthogonal)
+\draw[flow] (iq) -- (den);
+\draw[flow] (csi) -- (fil);
+\draw[ink,line width=1pt] (den.east) -- (6.3,6.2);
+\draw[ink,line width=1pt] (fil.east) -- (6.3,4.8);
+\draw[ink,line width=1pt] (side.east) -- (6.3,3.4) -- (6.3,6.2);
+\fill[ink] (6.3,6.2) circle (0.06) (6.3,4.8) circle (0.06);
+\draw[flow] (6.3,6.2) -- (e1.west);
+\draw[ink,line width=1pt] (11.98,4.75) -- (12.5,4.75);
+\draw[ink,line width=1pt] (12.5,3.05) -- (12.5,6.45);
+\fill[ink] (12.5,4.75) circle (0.06);
+\foreach \y in {6.45,5.6,4.75,3.9,3.05} \draw[flow] (12.5,\y) -- (12.95,\y);
+
+% ------------------------------------------------------------------ federated learning
+\fill[mist,draw=fog,line width=0.8pt,rounded corners=5pt] (0,0) rectangle (18.35,2.05);
+\node[font=\normalsize\bfseries,text=navy,anchor=west] at (0.3,1.55) {federated learning};
+\node[note,anchor=west] at (0.3,1.05) {raw data stay on the devices};
+\foreach \x/\c in {6.2/teal,7.6/sky,9.0/coral}{
+  \pic[scale=1.25] at (\x,1.15) {iot=\c};
+  \draw[slate,line width=0.9pt] (\x,0.98) -- (\x,0.6);
+}
+\draw[-{Stealth[length=2.4mm]},slate,line width=0.9pt] (6.2,0.6) -- (13.1,0.6);
+\node[lbl,anchor=south] at (11.25,0.66) {local updates $\Delta\mathbf{w}_k$};
+\pic[scale=1.0] at (13.48,0.28) {server};
+\node[lbl,anchor=west] at (13.95,0.62) {edge server};
+\draw[-{Stealth[length=2.6mm]},violet,line width=1pt,dash pattern=on 4pt off 2.5pt] (13.48,1.0) -- (13.48,2.45) -- (9.05,2.45) -- (9.05,2.85);
+\node[font=\small,text=violet,anchor=north] at (11.05,2.4) {global model};
+\end{tikzpicture}
+\end{document}

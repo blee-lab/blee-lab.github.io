@@ -1,0 +1,52 @@
+# jemdoc: menu{MENU}{cv.html}, nofooter
+# jemdoc: title{Biography and CV | Byung Moo Lee}
+= Biography and CV
+
+== Short biography
+
+Byung Moo Lee (Senior Member, IEEE) received the Ph.D. degree in Electrical and Computer Engineering from the University of California, Irvine, CA, USA, in 2006. He is a Professor in the Department of Artificial Intelligence and Robotics at Sejong University, Seoul, Korea, where he leads the Intelligent Signal Processing Lab. Prior to joining Sejong University in 2016, he had ten years of industry experience, including research positions at the Samsung Electronics Seoul R&D Center, the Samsung Advanced Institute of Technology (SAIT), and the Korea Telecom (KT) Central R&D Center. During this period he participated in IEEE 802.16\/802.11, Wi-Fi Alliance, and 3GPP LTE standardization and in the Mobile VCE and GreenTouch research consortia, where he made numerous contributions and filed a number of related patents. He served as Vice Chair of the Wi-Fi Alliance Display MTG in 2015--2016. He has published more than 100 journal papers as first or corresponding author. Since 2023 he has been named every year to the Stanford University--Elsevier World's Top 2\% Scientists list, in both its career-long and single-year rankings; in the 2026 rankings for Networking & Telecommunications he placed 745th (single-year, top 0.4\%) and 2,126th (career-long, top 1\%) of 228,312 researchers worldwide. At Sejong University he was appointed a Daeyang Distinguished Professor in 2023, received the Outstanding Research Professor Award in 2022, and was twice granted early promotion for outstanding achievement (2020 and 2025). His research interests include wireless communications, signal processing, and machine learning, with emphasis on massive MIMO for massive IoT, delay--Doppler waveforms, quantum machine learning, and UAV and underwater networks.
+
+== Education
+
+- *Ph.D.*, Electrical and Computer Engineering, University of California, Irvine, CA, USA, 2006 \n
+  Dissertation: /Adaptive Pre-Distortion and Peak-to-Average Power Ratio Reduction in OFDM Wireless Communications/
+- *M.S.*, Electrical and Computer Engineering, University of California, Irvine, CA, USA, 2003 \n
+  Thesis: /Analysis of an Enhanced V-BLAST algorithm for wireless communication systems/
+- *B.E.* and *B.B.A.*, Hongik University, Seoul, Korea, 2000 \n
+  Military service: Sergeant, Republic of Korea Army, 1993--1995
+
+== Academic appointments
+
+- Professor, Sejong University, Mar. 2025 -- present (early promotion)
+- Associate Professor, Sejong University, Mar. 2020 -- Feb. 2025 (early promotion)
+- Assistant Professor, Sejong University, Sep. 2016 -- Feb. 2020
+- Research Specialist, University of California, Irvine, Aug. 2006 -- Jan. 2007
+
+== Industry experience
+
+- Research Staff Member, Samsung Electronics Seoul R&D Center, Seoul, Korea, Nov. 2013 -- Aug. 2016
+- Research Staff Member, Samsung Advanced Institute of Technology (SAIT), Yongin, Korea, May 2011 -- Oct. 2013
+- Research Staff Member, Korea Telecom (KT) Central R&D Center, Seoul, Korea, Apr. 2007 -- Apr. 2011
+
+== Honors and awards
+
+- World's Top 2\% Scientists, Stanford University and Elsevier, 2023--present \n
+  Listed every year in both the career-long and the single-year rankings, Networking & Telecommunications \n
+  2026 single-year ranking: 745th of 228,312 researchers worldwide in the subfield (top 0.4\%) \n
+  2026 career-long ranking: 2,126th of 228,312 researchers worldwide in the subfield (top 1\%)
+- Early promotion to Professor for outstanding achievement, Sejong University, 2025
+- Daeyang Distinguished Professor, Sejong University, 2023
+- Outstanding Research Professor Award, Sejong University, 2022
+- Early promotion to Associate Professor for outstanding achievement, Sejong University, 2020
+- Vice Chairman, Wi-Fi Alliance Display MTG, 2015--2016
+- 1st Place, Team Performance Award, SVP Experienced Employee Course, Samsung Human Resources Development Center, Samsung Electronics, May 2011
+- Best International Standardization Researcher, Korea Telecom, 2009
+- Center for Pervasive Communications and Computing (CPCC) Fellowship, University of California, Irvine, 2003--2006
+
+== Professional activities
+
+- Senior Member, IEEE
+- Life Member, KICS, IEIE, and KIEES
+- Standardization: IEEE 802.16m and IEEE 802.11, Wi-Fi Alliance (Display, Device Provisioning Protocol), and 3GPP LTE
+- Research consortia: GreenTouch (Large-Scale Antenna Systems working group) and Mobile VCE
+- Publications: 115 journal articles, 2 book chapters, 15 international conference papers; 21 granted U.S. patents, 33 granted Korean patents, and 21 U.S. and Korean patent applications ([/publications.html list], [/patents.html patents])

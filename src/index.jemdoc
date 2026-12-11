@@ -1,0 +1,86 @@
+# jemdoc: menu{MENU}{index.html}, nofooter
+# jemdoc: title{Byung Moo Lee | Sejong University}
+= Byung Moo Lee
+
+~~~
+{}{img_left}{images/profile.jpg}{Byung Moo Lee}{165px}{}
+*Professor*, Department of Artificial Intelligence and Robotics \n
+[https://www.sejong.ac.kr/ Sejong University], Seoul 05006, Korea \n
+Director, Intelligent Signal Processing Lab (ISPL) \n
+Senior Member, IEEE \n
+\n
+Phone: +82-2-6935-2520 \n
+Email: blee \[at\] sejong \[dot\] ac \[dot\] kr \n
+\n
+[https://scholar.google.com/citations?user=T7lJFB0AAAAJ&hl=en Google Scholar] {{&middot;}}
+[/publications.html Publications] {{&middot;}} [/research.html Research] {{&middot;}} [/cv.html CV]
+~~~
+
+== About
+
+Byung Moo Lee is a Professor in the Department of Artificial Intelligence and Robotics at Sejong University, Seoul, Korea, where he directs the Intelligent Signal Processing Lab (ISPL). His research spans wireless communications, signal processing, and machine learning, with an emphasis on massive MIMO for massive IoT, delay--Doppler waveforms, quantum machine learning, and UAV and underwater networks.
+
+He received the Ph.D. degree in Electrical and Computer Engineering from the University of California, Irvine, in 2006. Before joining Sejong University in 2016, he spent ten years in industrial research at the Korea Telecom (KT) Central R&D Center, the Samsung Advanced Institute of Technology (SAIT), and the Samsung Electronics Seoul R&D Center. There he contributed to IEEE 802.16\/802.11, Wi-Fi Alliance, and 3GPP LTE standardization, took part in the Mobile VCE and GreenTouch research consortia, and filed numerous patents. He also served as Vice Chair of the Wi-Fi Alliance Display MTG from 2015 to 2016.
+
+He has published more than 100 journal papers as first or corresponding author, including surveys in /IEEE Communications Surveys & Tutorials/ and articles in /IEEE Transactions on Mobile Computing/, /IEEE Transactions on Industrial Informatics/, /IEEE Internet of Things Journal/, and /IEEE Communications Magazine/. Since 2023 he has been named every year to the Stanford University--Elsevier World’s Top 2\% Scientists list, in both the career-long and single-year rankings. In the 2026 Networking & Telecommunications rankings, he placed 745th (top 0.4\%) in the single-year list and 2,126th (top 1\%) in the career-long list among 228,312 researchers worldwide.
+
+At Sejong University he was appointed a Daeyang Distinguished Professor in 2023, received the Outstanding Research Professor Award in 2022, and was twice promoted early for outstanding achievement (2020 and 2025).
+
+~~~
+{}{raw}
+<div class="metrics">
+  <div class="metric"><b>115</b><span>journal articles</span></div>
+  <div class="metric"><b>3,400+</b><span>citations</span></div>
+  <div class="metric"><b>32</b><span>h-index</span></div>
+  <div class="metric"><b>81</b><span>i10-index</span></div>
+  <div class="metric"><b>75</b><span>patents &amp; applications</span></div>
+</div>
+<p class="small-note">Citation metrics from <a href="https://scholar.google.com/citations?user=T7lJFB0AAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a> as of December 2026.</p>
+~~~
+
+== Research interests
+
+ISPL develops signal processing, learning, and optimization methods that let wireless networks keep up with massive connectivity and extreme mobility across ground, air, space, and sea. Current topics:
+
+- *Massive and XL-MIMO for massive IoT* -- systematic operation, reference-signal reuse, power control, and energy efficiency for hyper-connected IoT
+- *Delay--Doppler waveforms* -- OTFS and chirp-based waveforms for high-mobility and LEO-satellite links, and simultaneous localization and communication
+- *Quantum machine learning for networks* -- quantum (deep) reinforcement learning for resource allocation and UAV-enabled networks
+- *UAV and aerial networks* -- UAV-RIS, SWIPT, NOMA, GPS-aided mmWave beam tracking, and swarms
+- *Underwater IoT and multi-AUV systems* -- acoustic and optical links, localization without GNSS, and cooperative data collection
+- *AI-native physical layer* -- deep-learning receivers, modulation classification, CSI-based beamforming and localization, and federated learning
+
+See the [/research.html research page] for illustrated overviews.
+
+== News
+
+~~~
+{}{raw}
+<div class="news">
+~~~
+- *Dec. 2026* -- Paper on a MIMO-aware patching transformer for hybrid-field XL-MIMO channel estimation published in /IEEE Internet of Things Journal/ (vol. 13, no. 23).
+- *Oct. 2026* -- "OTFS with Emerging Technologies for High-Mobility IoT Networks" published in /IEEE Communications Magazine/.
+- *May 2026* -- Paper on hyper-connectivity in high-density LoS massive MIMO IoT systems published in /IEEE Transactions on Consumer Electronics/.
+- *Apr. 2026* -- Two papers published in the /Journal of Communications and Networks/ (UAV-assisted RF energy harvesting with NOMA; deep-learning CSI-based beamforming and localization).
+- *Jan. 2026* -- Two surveys published in /IEEE Communications Surveys & Tutorials/: quantum reinforcement learning for UAV-enhanced communications, and quantum deep reinforcement learning for resource allocation.
+- *Jan. 2026* -- Paper on efficient automatic modulation classification published in /IEEE Transactions on Green Communications and Networking/.
+- *Dec. 2025* -- "Supporting Massive IoT Connectivity With Sectorized Massive MIMO" published in /IEEE Transactions on Green Communications and Networking/.
+- *Mar. 2025* -- Promoted early to Professor at Sejong University.
+- *2023--present* -- Named every year to the Stanford University--Elsevier World's Top 2\% Scientists list (career-long and single-year rankings).
+~~~
+{}{raw}
+</div>
+~~~
+
+== Selected publications
+
+~~~
+{}{raw}
+<div class="pubs">
+~~~
+#include{_selected.jemdoc}
+~~~
+{}{raw}
+</div>
+~~~
+
+Full list: [/publications.html publications] {{&middot;}} [/patents.html patents and standard contributions].

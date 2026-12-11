@@ -1,0 +1,80 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{ispl-tikz}
+% Massive and XL-MIMO for massive IoT: (a) sectorized RS reuse in a cell, (b) the resulting coherence-block
+% layout, (c) hybrid near-/far-field channels of an extra-large array.
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\colorlet{pA}{coral}\colorlet{pB}{gold!85!amber}\colorlet{pC}{teal}\colorlet{pD}{violet}
+\colorlet{sA}{sky!70!navy}\colorlet{sB}{teal!80!black}\colorlet{sC}{amber!85!coral}
+% ------------------------------------------------------------------ panels
+\fill[panel] (-0.2,-0.15) rectangle (7.05,8.25);
+\fill[panel] (7.3,4.4) rectangle (16.4,8.25);
+\fill[panel] (7.3,-0.15) rectangle (16.4,4.2);
+\node[ptitle] at (0.05,7.85) {(a) Sectorized RS reuse};
+\node[ptitle] at (7.55,7.85) {(b) One coherence block in each sector};
+\node[ptitle] at (7.55,3.8) {(c) XL-MIMO: hybrid near- and far-field channels};
+
+% ------------------------------------------------------------------ (a) cell
+\coordinate (C) at (3.45,3.85);
+\def\R{2.75}
+\fill[sB!12] (C) -- ($(C)+(90:\R)$) -- ($(C)+(150:\R)$) -- ($(C)+(210:\R)$) -- cycle;
+\fill[sC!14] (C) -- ($(C)+(210:\R)$) -- ($(C)+(270:\R)$) -- ($(C)+(330:\R)$) -- cycle;
+\fill[sA!12] (C) -- ($(C)+(330:\R)$) -- ($(C)+(30:\R)$) -- ($(C)+(90:\R)$) -- cycle;
+\draw[slate,line width=1pt] ($(C)+(30:\R)$) \foreach \a in {90,150,...,390} { -- ($(C)+(\a:\R)$) };
+\foreach \a in {90,210,330} \draw[slate,line width=0.8pt,dash pattern=on 4pt off 3pt] (C) -- ($(C)+(\a:\R)$);
+% devices: the same four RS indices in every sector
+\foreach \phi/\s in {30/sA,150/sB,270/sC}{
+  \foreach \r/\d/\k/\col in {1.3/26/1/pA, 1.3/-26/2/pB, 2.08/12/3/pC, 2.08/-12/4/pD}{
+    \node[circle,fill=\col,draw=white,line width=0.8pt,text=white,font=\footnotesize\bfseries,inner sep=0pt,minimum size=0.44cm]
+      at ($(C)+({\phi+\d}:\r)$) {\k};
+  }
+}
+% massive MIMO array at the centre
+\fill[white,draw=navy,line width=0.9pt,rounded corners=1.5pt] ($(C)+(-0.32,-0.32)$) rectangle ($(C)+(0.32,0.32)$);
+\foreach \i in {0,...,3}\foreach \j in {0,...,3}\fill[navy] ($(C)+(-0.21+\i*0.14,-0.21+\j*0.14)$) circle (0.04);
+\node[lbl,halo,anchor=north] at ($(C)+(0,-0.42)$) {BS};
+\node[font=\small\bfseries,text=sA] at (5.95,6.75) {Sector 1};
+\node[font=\small\bfseries,text=sB] at (0.95,6.75) {Sector 2};
+\node[font=\small\bfseries,text=sC!90!black,anchor=north] at ($(C)+(270:\R)+(0,-0.1)$) {Sector 3};
+% legend
+\node[lbl,anchor=west] at (-0.05,0.25) {RS index};
+\foreach \k/\col [count=\n] in {1/pA,2/pB,3/pC,4/pD}
+  \node[circle,fill=\col,text=white,font=\footnotesize\bfseries,inner sep=0pt,minimum size=0.4cm] at ({1.35+0.5*\n},0.25) {\k};
+\node[note,anchor=west] at (3.65,0.25) {reused in all sectors};
+
+% ------------------------------------------------------------------ (b) coherence block
+\def\xr{9.0}
+% data blocks sized so the whole row (and its brace) ends at x = 16.0, inside the panel frame (16.4)
+\def\dw{2.45}
+\foreach \s/\col [count=\n] in {Sector 1/sA,Sector 2/sB,Sector 3/sC}{
+  \pgfmathsetmacro{\yy}{6.55-0.66*\n+0.66}
+  \node[lbl,anchor=east] at (\xr-0.12,\yy) {\s};
+  \foreach \k/\pc [count=\m] in {1/pA,2/pB,3/pC,4/pD}
+    \node[fill=\pc,text=white,font=\footnotesize\bfseries,minimum width=0.46cm,minimum height=0.5cm,inner sep=0pt]
+      at ({\xr+0.23+0.48*(\m-1)},\yy) {\k};
+  \node[fill=\col!35,minimum width=\dw cm,minimum height=0.5cm,inner sep=0pt,lbl,anchor=west] at ({\xr+2.0},\yy) {UL data};
+  \node[fill=\col!18,minimum width=\dw cm,minimum height=0.5cm,inner sep=0pt,lbl,anchor=west] at ({\xr+2.1+\dw},\yy) {DL data};
+}
+\draw[decorate,decoration={brace,amplitude=5pt},slate,line width=0.8pt] (\xr-0.02,6.9) -- ({\xr+2.1+2*\dw},6.9)
+  node[midway,above=5pt,note] {one coherence block};
+\draw[navy,line width=0.9pt,dash pattern=on 3pt off 2pt,rounded corners=2pt] (\xr-0.07,4.95) rectangle (\xr+1.95,6.82);
+\node[note,anchor=north west] at (\xr-0.1,4.88) {uplink RS: the same four pilots in every sector};
+
+% ------------------------------------------------------------------ (c) XL-MIMO near / far field
+\foreach \k in {0,...,10}\fill[navy,rounded corners=0.5pt] (7.75,{0.75+0.24*\k}) rectangle ++(0.2,0.17);
+\node[lbl,anchor=north] at (7.85,0.62) {array};
+% near-field user: wavefronts are still curved at the array
+\foreach \r in {0.85,1.25,1.65} \draw[coral,line width=1.1pt] ($(10.25,2.05)+(150:\r)$) arc[start angle=150,end angle=210,radius=\r];
+\pic[scale=1.25] at (10.25,1.82) {user=coral};
+\node[font=\small\bfseries,text=coral,anchor=north] at (10.25,1.66) {near field};
+\node[note,anchor=south] at (9.75,2.98) {spherical wavefront};
+% Rayleigh distance
+\draw[slate,line width=0.9pt,dash pattern=on 4pt off 3pt] (11.75,0.75) -- (11.75,3.35);
+\node[note,anchor=north] at (11.75,0.62) {Rayleigh distance};
+% far-field user: planar wavefronts
+\foreach \x in {12.85,13.35,13.85} \draw[sky!80!navy,line width=1.1pt] (\x,1.35) -- (\x,2.75);
+\pic[scale=1.25] at (15.25,1.82) {user=sky!80!navy};
+\node[font=\small\bfseries,text=sky!80!navy,anchor=north] at (15.25,1.66) {far field};
+\node[note,anchor=south] at (13.35,2.98) {planar wavefront};
+\end{tikzpicture}
+\end{document}

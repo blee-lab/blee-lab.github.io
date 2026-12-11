@@ -1,0 +1,26 @@
+# jemdoc: menu{MENU}{projects.html}, nofooter
+# jemdoc: title{Projects | Byung Moo Lee}
+= Research Projects
+
+== Current projects
+
+- *Artificial Intelligence Innovation Graduate School* (AX Graduate School; AI Innovation Human Resources Development program), Ministry of Science and ICT (MSIT) \/ IITP, 2026--2031 -- participating laboratory.
+- *Research on Autonomous eVTOL Core Convergence Technology for Urban Air Mobility (UAM)* (ITRC program), Ministry of Science and ICT (MSIT) \/ IITP, 2024--2031 -- ISPL participates as Sub-project 3.
+- *BK21 FOUR program, Training Program for Intelligent Drones* (innovative talent development, new-industry field), Ministry of Education and National Research Foundation of Korea (NRF), 2020--2027 -- participating laboratory.
+
+== Completed projects
+
+- *ICT Challenge and Advanced Network of HRD (ICAN) Program: Convergence Talent Development for Connected, Fully Autonomous Unmanned Vehicles*, IITP, 2022--2026 (participating laboratory).
+- *Research on Ultra-Density Massive IoT Using Intelligent Massive MIMO*, NRF, 2023--2026 (PI).
+- *Research on Hyper-Connectivity for the Industrial Internet Application of Intelligent Cyber-Physical Systems*, NRF, 2020--2023 (PI).
+- *Study on Low-Latency, High-Reliability Haptic Data Communication and Tactile Sensor\/Actuator Technologies for the Tactile Internet*, NRF, 2019--2022 (participating laboratory).
+- *Research on Signal Transmission and Positioning Schemes for Underwater IoT Networks*, NRF, 2017--2020 (PI).
+- *Design of High-Energy-Efficiency Wireless Communication Systems*, Sejong University, 2016--2017 (PI).
+
+== Industrial research and standardization (2007--2016)
+
+- *Samsung Electronics Seoul R&D Center* (Nov. 2013 -- Aug. 2016) -- Wi-Fi Alliance standardization for Wi-Fi Display (Miracast R2) and the Device Provisioning Protocol; Vice Chair of the Wi-Fi Alliance Display MTG (2015--2016).
+- *Samsung Advanced Institute of Technology (SAIT)* (May 2011 -- Oct. 2013) -- energy-efficient large-scale antenna systems (massive MIMO) and transmitters; contributions to the GreenTouch Large-Scale Antenna Systems (LSAS) working group.
+- *Korea Telecom (KT) Central R&D Center* (Apr. 2007 -- Apr. 2011) -- IEEE 802.16m standardization (self-organizing networks, femtocells), MIMO-OFDM, and cognitive radio for TV white space; KT Best International Standardization Researcher (2009).
+
+The research outcomes of these projects are listed on the [/publications.html Publications] page.

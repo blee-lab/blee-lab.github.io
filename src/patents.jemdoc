@@ -1,0 +1,137 @@
+# jemdoc: menu{MENU}{patents.html}, nofooter
+# jemdoc: title{Patents and Standards | Byung Moo Lee}
+= Patents and Standard Contributions
+
+21 granted U.S. patents, 33 granted Korean patents, and 21 U.S. and Korean patent applications, from industrial research at KT, SAIT, and Samsung Electronics and from Sejong University.
+
+~~~
+{}{raw}
+<h2>U.S. patents (granted)</h2>
+<div class="pubs">
+~~~
+
+- {{<span class="pubid">[P21]</span>}} S.-Y. Lee, {{<span class="me">B. M. Lee</span>}}, J.-Y. Lee, D. He, "Method and apparatus for configuring connection between devices in communication system," US Patent RE49,969 (reissue of US 10,477,389), May 2024.
+- {{<span class="pubid">[P20]</span>}} K.-K. Lee, T.-Y. Kim, J.-Y. Seol, S.-R. Jeong, J.-S. Son, {{<span class="me">B. M. Lee</span>}}, "Method for transmitting and receiving reference signal in wireless communication system," US Patent 11,108,521, Aug. 2021.
+- {{<span class="pubid">[P19]</span>}} {{<span class="me">B. M. Lee</span>}}, J. H. Bang, J. H. Choi, B. C. Kang, "Method and device for determining transmission power in multi-antenna communication system," US Patent 11,054,449, Jul. 2021.
+- {{<span class="pubid">[P18]</span>}} K. S. Gopalan, M. M. Patil, R. Rajadurai, {{<span class="me">B. M. Lee</span>}}, "Bootstrapping Wi-Fi Direct communication by a trusted network entity," US Patent 10,897,706, Jan. 2021.
+- {{<span class="pubid">[P17]</span>}} K. S. Gopalan, M. M. Patil, {{<span class="me">B. M. Lee</span>}}, "Method for maintaining a persistent Miracast session over wireless link," US Patent 10,630,786, Apr. 2020.
+- {{<span class="pubid">[P16]</span>}} M. G. Lee, {{<span class="me">B. M. Lee</span>}}, M. M. Patil, "Method and apparatus for setup of wireless communication," US Patent 10,609,581, Mar. 2020.
+- {{<span class="pubid">[P15]</span>}} S.-Y. Lee, {{<span class="me">B. M. Lee</span>}}, J.-Y. Lee, D. He, "Technique for supporting initial setup between connection request device and connection acceptance device," US Patent 10,595,351, Mar. 2020.
+- {{<span class="pubid">[P14]</span>}} S.-Y. Lee, {{<span class="me">B. M. Lee</span>}}, J.-Y. Lee, D. He, "Method and apparatus for proximal authentication of wireless electronic device," US Patent 10,462,659, Oct. 2019.
+- {{<span class="pubid">[P13]</span>}} K.-K. Lee, T.-Y. Kim, J.-Y. Seol, S.-R. Jeong, J.-S. Son, {{<span class="me">B. M. Lee</span>}}, "Method for transmitting and receiving reference signal in wireless communication system," US Patent 10,396,955, Aug. 2019.
+- {{<span class="pubid">[P12]</span>}} M. G. Lee, {{<span class="me">B. M. Lee</span>}}, H.-Y. Jun, S.-H. Han, "Multi-point content transmission method and apparatus," US Patent 10,231,227, Mar. 2019.
+- {{<span class="pubid">[P11]</span>}} C. S. Kim, J. M. Choi, {{<span class="me">B. M. Lee</span>}}, "Device searching method and electronic device for supporting the same," US Patent 10,225,791, Mar. 2019.
+- {{<span class="pubid">[P10]</span>}} N. J. Lee, B. M. Kim, D. S. Kim, H. D. Jin, B. C. Kang, J. H. Bang, {{<span class="me">B. M. Lee</span>}}, "Transmitter for supporting multimode and multiband using multiple radio frequency (RF) digital-to-analog converters (DAC) and control method of the transmitter," US Patent 9,634,696, Apr. 2017.
+- {{<span class="pubid">[P9]</span>}} {{<span class="me">B. M. Lee</span>}}, B. C. Kang, J. H. Bang, J. D. Byun, H.-Y. Lee, "Antenna and communication system including the antenna," US Patent 9,525,211, Dec. 2016.
+- {{<span class="pubid">[P8]</span>}} J. H. Choi, B. C. Kang, J. H. Bang, {{<span class="me">B. M. Lee</span>}}, "Central control apparatus and method for energy efficiency of a base station in a mobile communication system," US Patent 9,462,551, Oct. 2016.
+- {{<span class="pubid">[P7]</span>}} {{<span class="me">B. M. Lee</span>}}, B. C. Kang, J. H. Bang, J. H. Choi, "Method and apparatus for determining number of antennas in multiple input multiple output (MIMO) communication system," US Patent 9,344,175, May 2016.
+- {{<span class="pubid">[P6]</span>}} {{<span class="me">B. M. Lee</span>}}, J. K. Kang, J. H. Kang, N. J. Lee, B. C. Kang, J. H. Bang, J. H. Choi, "Method for determining transmission power in MIMO system based on cooperative transmission," US Patent 9,301,263, Mar. 2016.
+- {{<span class="pubid">[P5]</span>}} {{<span class="me">B. M. Lee</span>}}, B. C. Kang, J. H. Bang, J. H. Choi, "Communication device and method for enhancing energy efficiency," US Patent 9,294,382, Mar. 2016.
+- {{<span class="pubid">[P4]</span>}} {{<span class="me">B. M. Lee</span>}}, B. C. Kang, J. H. Bang, N. J. Lee, J. H. Choi, "Method and apparatus for reducing peak-to-average power ratio (PAPR) of orthogonal frequency division multiplexing (OFDM) signal and transmitter," US Patent 9,287,943, Mar. 2016.
+- {{<span class="pubid">[P3]</span>}} {{<span class="me">B. M. Lee</span>}}, J. H. Bang, N. J. Lee, J. H. Choi, "Apparatus and method for controlling power based on energy efficiency in multiple-input and multiple-output (MIMO) communication system," US Patent 9,264,911, Feb. 2016.
+- {{<span class="pubid">[P2]</span>}} {{<span class="me">B. M. Lee</span>}}, J. K. Kang, J. H. Kang, N. J. Lee, B. C. Kang, J. H. Bang, J. H. Choi, "Method for determining transmission power in MIMO system based on cooperative transmission," US Patent 9,078,226, Jul. 2015.
+- {{<span class="pubid">[P1]</span>}} {{<span class="me">B. M. Lee</span>}}, B. C. Kang, J. H. Kim, J. H. Bang, J. K. Rhee, J. H. Choi, "Method and apparatus for user scheduling in multi-user multiple input multiple output (MIMO) communication system," US Patent 8,964,681, Feb. 2015.
+
+~~~
+{}{raw}
+</div>
+<h2>U.S. patent applications</h2>
+<div class="pubs">
+~~~
+
+- {{<span class="pubid">[A2]</span>}} M. M. Patil, {{<span class="me">B. M. Lee</span>}}, C. S. Kim, J. M. Choi, J. Y. Lee, S. Y. Lee, "Method for establishing peer to peer service session over infrastructure link," US 2020\/0137153 (Appl. 16\/700,767), Apr. 2020.
+- {{<span class="pubid">[A1]</span>}} R. J. P. de Figueiredo, {{<span class="me">B. M. Lee</span>}}, "Pre-distorter for orthogonal frequency division multiplexing systems and method of operating the same," US Patent Application 11\/205,937, 2006.
+
+~~~
+{}{raw}
+</div>
+<h2>Korean patents and applications</h2>
+<div class="pubs">
+~~~
+
+- {{<span class="pubid">[K52]</span>}} {{<span class="me">B. M. Lee</span>}}, T. T. An, "Deep learning-based automatic modulation classification," KR 10-3020853, Sep. 2026.
+- {{<span class="pubid">[K51]</span>}} {{<span class="me">B. M. Lee</span>}}, N. M. E. P. Astiti, "Hybrid-field channel estimation using a MIMO-aware patching transformer in extra-large MIMO systems," KR patent application, May 2026.
+- {{<span class="pubid">[K50]</span>}} {{<span class="me">B. M. Lee</span>}}, T. V. Tung, T. T. An, "Energy efficiency maximization in unmanned aerial vehicle based network," KR 10-2908464, Dec. 2025.
+- {{<span class="pubid">[K49]</span>}} {{<span class="me">B. M. Lee</span>}}, A. A. Puspitasari, "Twin delayed deep deterministic policy gradient (TD3) algorithm-based simultaneous wireless information and power transfer (SWIPT) for unmanned aerial vehicle (UAV)-reconfigurable intelligent surface (RIS) assisted communication system," KR 10-2874449, Oct. 2025.
+- {{<span class="pubid">[K48]</span>}} {{<span class="me">B. M. Lee</span>}}, M. A. K. Respati, "Integrated deep learning framework for adaptive channel state information (CSI) preprocessing, localization, and beamforming," KR patent application, Aug. 2025.
+- {{<span class="pubid">[K47]</span>}} {{<span class="me">B. M. Lee</span>}}, T. T. An, "Deep learning-based automatic modulation classification with low complexity," KR 10-2783589, Mar. 2025.
+- {{<span class="pubid">[K46]</span>}} {{<span class="me">B. M. Lee</span>}}, V. A. Nugroho, "Global navigation satellite system-aided deep learning-based beam prediction and tracking for unmanned aerial vehicle-enabled millimeter-wave communication," KR application 10-2025-0031583, Mar. 2025.
+- {{<span class="pubid">[K45]</span>}} {{<span class="me">B. M. Lee</span>}}, M. C. Mayarakaca, "Communication in non-orthogonal multiple access (NOMA)-based wireless sensor network (WSN) with unmanned aerial vehicle (UAV)-assisted energy harvesting (EH)," KR application 10-2024-0129002, Sep. 2024.
+- {{<span class="pubid">[K44]</span>}} K. S. Gopalan, M. M. Patil, {{<span class="me">B. M. Lee</span>}}, "Method for maintaining a persistent Miracast session over wireless link," KR 10-2443999, Sep. 2022.
+- {{<span class="pubid">[K43]</span>}} {{<span class="me">B. M. Lee</span>}}, "Method and device for transmitting downlink signal in massive MIMO communication system," KR 10-2435597, Aug. 2022.
+- {{<span class="pubid">[K42]</span>}} S.-Y. Lee, {{<span class="me">B. M. Lee</span>}}, J.-Y. Lee, D. He, "Electronic device and method for authenticating electronic device in near field," KR 10-2399665, May 2022.
+- {{<span class="pubid">[K41]</span>}} {{<span class="me">B. M. Lee</span>}}, "Apparatus and method for controlling transmission power in wireless communication system," KR 10-2392917, Apr. 2022.
+- {{<span class="pubid">[K40]</span>}} H. Kim, K. Mehmood, {{<span class="me">B. M. Lee</span>}}, "Mean field game framework based technique for control of transmission power for machine type communication," KR 10-2348948, Jan. 2022.
+- {{<span class="pubid">[K39]</span>}} M. G. Lee, {{<span class="me">B. M. Lee</span>}}, M. M. Patil, "Method and apparatus for setup of wireless connection," KR 10-2326905, Nov. 2021.
+- {{<span class="pubid">[K38]</span>}} S.-Y. Lee, {{<span class="me">B. M. Lee</span>}}, J.-Y. Lee, D. He, "Method and apparatus for configuring connection between devices in a communication system," KR 10-2314917, Oct. 2021.
+- {{<span class="pubid">[K37]</span>}} M. G. Lee, {{<span class="me">B. M. Lee</span>}}, H.-Y. Jun, S.-H. Han, "Multi-point contents transmission method and apparatus therefor," KR 10-2306604, Sep. 2021.
+- {{<span class="pubid">[K36]</span>}} K.-K. Lee, T.-Y. Kim, J.-Y. Seol, S.-R. Jeong, J.-S. Son, {{<span class="me">B. M. Lee</span>}}, "Scheme for transceiving reference signal in wireless communication system," KR 10-2280021, Jul. 2021.
+- {{<span class="pubid">[K35]</span>}} {{<span class="me">B. M. Lee</span>}}, S.-Y. Lee, J.-Y. Lee, D. He, "Scheme for supporting initial setup of enrollee apparatus and enroller apparatus," KR 10-2238407, Apr. 2021.
+- {{<span class="pubid">[K34]</span>}} {{<span class="me">B. M. Lee</span>}}, J. H. Bang, N. J. Lee, J. H. Choi, "Method and apparatus for controlling power considering energy efficiency in the MIMO communication system," KR 10-2200711, Jan. 2021.
+- {{<span class="pubid">[K33]</span>}} {{<span class="me">B. M. Lee</span>}}, "Apparatus and method for reducing PAPR using SLM," KR 10-2115074, May 2020.
+- {{<span class="pubid">[K32]</span>}} {{<span class="me">B. M. Lee</span>}}, B. C. Kang, J. H. Bang, N. J. Lee, J. H. Choi, "Method and apparatus for reducing peak-to-average power ratio of OFDM signal, and transmitter," KR 10-2094726, Mar. 2020.
+- {{<span class="pubid">[K31]</span>}} J. H. Choi, J. K. Kang, {{<span class="me">B. M. Lee</span>}}, J. H. Kang, N. J. Lee, B. C. Kang, J. H. Bang, "Method for determining transmitting power in the MIMO system based on cooperative transmitting," KR 10-2000667, Jul. 2019.
+- {{<span class="pubid">[K30]</span>}} {{<span class="me">B. M. Lee</span>}}, B. C. Kang, J. H. Bang, J. D. Byun, H.-Y. Lee, "Antenna and communication system comprising the same," KR 10-1982122, May 2019.
+- {{<span class="pubid">[K29]</span>}} {{<span class="me">B. M. Lee</span>}}, J. H. Bang, J. H. Choi, B. C. Kang, "Method and apparatus for determining transmitting power in the MIMO communication system," KR 10-1968704, Apr. 2019.
+- {{<span class="pubid">[K28]</span>}} {{<span class="me">B. M. Lee</span>}}, B. C. Kang, J. H. Kim, J. H. Bang, J. K. Rhee, J. H. Choi, "Method and apparatus for user scheduling in the multi user MIMO communication system," KR 10-1953244, Feb. 2019.
+- {{<span class="pubid">[K27]</span>}} {{<span class="me">B. M. Lee</span>}}, B. C. Kang, J. H. Bang, J. H. Choi, "Method and apparatus for determining the number of antenna in the MIMO communication system," KR 10-1932197, Dec. 2018.
+- {{<span class="pubid">[K26]</span>}} N. J. Lee, B. M. Kim, D. S. Kim, H. D. Jin, B. C. Kang, J. H. Bang, {{<span class="me">B. M. Lee</span>}}, "Transmitter for supporting multi-mode and multi-band using multiple radio frequency digital-analogue converters (RF DACs) and control method of the transmitter," KR 10-1872451, Jun. 2018.
+- {{<span class="pubid">[K25]</span>}} {{<span class="me">B. M. Lee</span>}}, B. C. Kang, J. H. Bang, J. H. Choi, "Method for enhancing energy efficiency and communication device," KR 10-1862171, May 2018.
+- {{<span class="pubid">[K24]</span>}} {{<span class="me">B. M. Lee</span>}}, "Apparatus and method of multi-carrier transmission system based on combination of phase rotation and clipping," KR application 10-2017-0016251, Feb. 2017.
+- {{<span class="pubid">[K23]</span>}} {{<span class="me">B. M. Lee</span>}}, "Method and apparatus for improving energy efficiency of communication devices through group-based phase adjustment," KR patent application, Feb. 2017.
+- {{<span class="pubid">[K22]</span>}} {{<span class="me">B. M. Lee</span>}}, J.-S. Lee, S.-C. Lee, J. M. Lee, B. C. Jung, D. H. Cho, "Method for improving cell performance using the feedback of precoder recommendation information in multi-cell wireless network," KR 10-1687024, Dec. 2016.
+- {{<span class="pubid">[K21]</span>}} C. S. Kim, J. M. Choi, {{<span class="me">B. M. Lee</span>}}, "Method for searching device and electronic device supporting the same," KR application 10-2015-0022741, Feb. 2015.
+- {{<span class="pubid">[K20]</span>}} J. H. Choi, B. C. Kang, J. H. Bang, N. J. Lee, {{<span class="me">B. M. Lee</span>}}, "Method of optimizing energy consumption of network and central controller of optimizing energy consumption of network," KR application 10-2013-0047900, Apr. 2013.
+- {{<span class="pubid">[K19]</span>}} S. Kim, {{<span class="me">B. M. Lee</span>}}, J.-S. Lee, "Method and terminal for fast restoring uplink-block effect," KR 10-1162342, Jun. 2012.
+- {{<span class="pubid">[K18]</span>}} {{<span class="me">B. M. Lee</span>}}, J.-S. Lee, S.-C. Lee, "Apparatus for adaptive impulse postfix OFDM transmission depending on channel conditions," KR 10-1132474, Mar. 2012.
+- {{<span class="pubid">[K17]</span>}} D.-Y. Kwak, {{<span class="me">B. M. Lee</span>}}, S.-Y. Hur, D.-W. Seo, S. Jeong, "Transmission and receiving method for cancellation of interference by adjacent cells in cell based wireless communication system," KR 10-1105049, Jan. 2012.
+- {{<span class="pubid">[K16]</span>}} {{<span class="me">B. M. Lee</span>}}, J.-S. Lee, S.-C. Lee, C. Kim, Y. H. Lee, Y.-U. Jang, "Method for high rate and low complex user scheduling using interference alignment in multi-antenna multi-transmitter multi-receiver wireless network," KR 10-1084780, Nov. 2011.
+- {{<span class="pubid">[K15]</span>}} {{<span class="me">B. M. Lee</span>}}, J.-S. Lee, S.-C. Lee, Y. C. Oh, S.-K. Woo, B. W. Yoon, K. J. Ha, S.-Y. Chung, D.-W. Seo, "Apparatus and method for improving receiving performance by cooperation between cells in multi-cell based wireless network," KR 10-1072635, Oct. 2011.
+- {{<span class="pubid">[K14]</span>}} {{<span class="me">B. M. Lee</span>}}, S. Choi, H. Go, J.-S. Lee, S.-C. Lee, "Apparatus for efficient user selection in downlink multi-user multiple-input multiple-output system," KR 10-1072636, Oct. 2011.
+- {{<span class="pubid">[K13]</span>}} J. H. Choi, B. C. Kang, J. H. Bang, {{<span class="me">B. M. Lee</span>}}, "Central control apparatus and method for operating based on the energy efficiency of base stations in mobile communication system," KR application 10-2011-0089969, Sep. 2011.
+- {{<span class="pubid">[K12]</span>}} {{<span class="me">B. M. Lee</span>}}, J.-S. Lee, S.-C. Lee, "Apparatus for reducing PAPR of OFDM signal using dynamic clipping," KR 10-1056566, Aug. 2011.
+- {{<span class="pubid">[K11]</span>}} {{<span class="me">B. M. Lee</span>}}, J.-S. Lee, S.-C. Lee, "Method and apparatus for reducing peak to average power ratio," KR application 10-2010-0134921, Dec. 2010.
+- {{<span class="pubid">[K10]</span>}} {{<span class="me">B. M. Lee</span>}}, J.-S. Lee, S.-C. Lee, "Apparatus for filtering with adaptive roll-off factor in cognitive radio system and method thereof," KR application 10-2010-0109578, Nov. 2010.
+- {{<span class="pubid">[K9]</span>}} G.-T. Gil, {{<span class="me">B. M. Lee</span>}}, J.-S. Lee, S.-C. Lee, "Method and apparatus of codeword feedback and user selection for multi-user MIMO systems using codebook-based precoding," KR application 10-2010-0105839, Oct. 2010.
+- {{<span class="pubid">[K8]</span>}} S. Kim, {{<span class="me">B. M. Lee</span>}}, J.-S. Lee, S. J. Kim, J. Y. Kim, "Spectrum sensing method for detecting DTV signal in cognitive radio system and apparatus thereof," KR application 10-2010-0083270, Aug. 2010.
+- {{<span class="pubid">[K7]</span>}} {{<span class="me">B. M. Lee</span>}}, H. R. You, H. B. Lee, Y. Kim, J. J. Kim, "Apparatus for determining impulse sample in transmitter and method thereof," KR 10-0964385, Jun. 2010.
+- {{<span class="pubid">[K6]</span>}} {{<span class="me">B. M. Lee</span>}}, S. Choi, H. Yang, J.-S. Lee, S. Kim, J. H. Kim, S. Y. Heo, J.-H. Kim, D.-Y. Kwak, "Nonlinear precoding apparatus for reducing transmitter power in multi-user MIMO system," KR application 10-2009-0071470, Aug. 2009.
+- {{<span class="pubid">[K5]</span>}} H. B. Lee, {{<span class="me">B. M. Lee</span>}}, H. R. You, S.-C. Lee, "Method for tracking sampling frequency offset and system for compensating sampling frequency offset using the same," KR application 10-2008-0130553, Dec. 2008.
+- {{<span class="pubid">[K4]</span>}} H. B. Lee, {{<span class="me">B. M. Lee</span>}}, H. R. You, S.-C. Lee, K. Park, N. Chang, J. Kang, J. Kang, "Method for deciding reduced candidate set in MIMO system," KR application 10-2008-0114812, Nov. 2008.
+- {{<span class="pubid">[K3]</span>}} {{<span class="me">B. M. Lee</span>}}, K. Kim, H. R. You, H. B. Lee, H. Park, S.-C. Lee, "Method for inter-carrier interference cancellation in high mobility MIMO-OFDM system," KR application 10-2008-0108948, Nov. 2008.
+- {{<span class="pubid">[K2]</span>}} {{<span class="me">B. M. Lee</span>}}, H. R. You, H. B. Lee, "A guard band decision method in wireless communications," KR application 10-2008-0039720, Apr. 2008.
+- {{<span class="pubid">[K1]</span>}} R. J. P. de Figueiredo, {{<span class="me">B. M. Lee</span>}}, "A pre-distorter for orthogonal frequency division multiplexing systems and method of operating the same," KR application 10-2006-7013612 (publ. 10-2007-0046779), May 2007.
+
+~~~
+{}{raw}
+</div>
+<h2>Selected standard contributions</h2>
+<div class="pubs">
+~~~
+
+- {{<span class="pubid">[S20]</span>}} S. Lee, {{<span class="me">B. M. Lee</span>}}, M. Rahman, M. Patil, J. Lee, P. Lambert, "NAN based bootstrap in DPP," Wi-Fi Alliance, DPP TG, Oct. 2015.
+- {{<span class="pubid">[S19]</span>}} S. Lee, {{<span class="me">B. M. Lee</span>}}, K. S. Gopalan, J. Lee, "The advantages of URL redirection for Miracast R2," Wi-Fi Alliance, Display R2 TG, Jul. 2015.
+- {{<span class="pubid">[S18]</span>}} J. Dougherty, P. Kafle, V. Subramaniam, K. S. Gopalan, V. Gunasekaran, {{<span class="me">B. M. Lee</span>}}, "Supporting TCP mode in Miracast and switching from UDP\/TCP and back," Wi-Fi Alliance, Display R2 TG, Apr. 2015.
+- {{<span class="pubid">[S17]</span>}} {{<span class="me">B. M. Lee</span>}}, S. Lee, K. S. Gopalan, M. Patil, D. He, J. Lee, "DPP high level signaling for initial setup," Wi-Fi Alliance, DPP TG, Mar. 2015.
+- {{<span class="pubid">[S16]</span>}} {{<span class="me">B. M. Lee</span>}}, "LSAS progress & plan," GreenTouch, LSAS WG, May 2013.
+- {{<span class="pubid">[S15]</span>}} {{<span class="me">B. M. Lee</span>}}, "LSAS: Real implementation issues & parameter optimization," GreenTouch, LSAS WG, Nov. 2012.
+- {{<span class="pubid">[S14]</span>}} {{<span class="me">B. M. Lee</span>}}, "LSAS: PA efficiency improvement & parameter optimization," GreenTouch, LSAS WG, Jun. 2012.
+- {{<span class="pubid">[S13]</span>}} {{<span class="me">B. M. Lee</span>}}, "Initial considerations of massive MIMO system," GreenTouch, LSAS WG, Jun. 2011.
+- {{<span class="pubid">[S12]</span>}} {{<span class="me">B. M. Lee</span>}}, B. W. Yoon, Y.-C. Oh, J.-H. Kim, J.-S. Lee, S.-C. Lee, "Functional overview of SON states," IEEE C802.16m-09\/2336r1, Nov. 2009.
+- {{<span class="pubid">[S11]</span>}} {{<span class="me">B. M. Lee</span>}}, S. Kim, J.-S. Lee, S.-C. Lee, "A ranging procedure for ARS supporting systems—Triggered ranging (15.6.2.11.3)," IEEE C802.16m-09\/2334r1, Nov. 2009.
+- {{<span class="pubid">[S10]</span>}} {{<span class="me">B. M. Lee</span>}}, S.-K. Woo, K.-J. Ha, J.-H. Kim, J.-S. Lee, S.-C. Lee, S.-Y. Pyun, H. Widiarti, Y. J. Kwon, D.-H. Cho, H. Lee, B. C. Jung, "Opportunistic downlink scheduling in femto ABSs," IEEE C802.16m-09\/2426, Nov. 2009.
+- {{<span class="pubid">[S9]</span>}} {{<span class="me">B. M. Lee</span>}}, Y.-J. Tcha, J.-H. Kim, J.-S. Lee, S.-C. Lee, S.-Y. Pyun, H. Widiarti, Y. J. Kwon, D.-H. Cho, H. Lee, B. C. Jung, "SON operations from the change of interference," IEEE C802.16m-09\/2429r1, Nov. 2009.
+- {{<span class="pubid">[S8]</span>}} Y.-J. Tcha, {{<span class="me">B. M. Lee</span>}}, S.-J. Park, S.-C. Lee, "Dynamic multicast service support for the IEEE 802.16m E-MBS," IEEE C802.16m-09\/2337r3, Nov. 2009.
+- {{<span class="pubid">[S7]</span>}} {{<span class="me">B. M. Lee</span>}}, B.-W. Yoon, Y.-C. Oh, J.-H. Kim, J.-S. Lee, S.-C. Lee, "Text proposals on support for self-organization," IEEE C802.16m-09\/1659, Sep. 2009.
+- {{<span class="pubid">[S6]</span>}} I. Jung, J. Lee, R. Y. Kim, K. Ryu, S. Jung, J. Kim, E. Kim, J. Cha, {{<span class="me">B. M. Lee</span>}}, et al., "Harmonized text proposal on femtocell reliability," IEEE C802.16m-09\/2009r3, Sep. 2009.
+- {{<span class="pubid">[S5]</span>}} {{<span class="me">B. M. Lee</span>}}, Y. C. Oh, J.-H. Kim, J.-S. Lee, S.-C. Lee, S.-Y. Pyun, Y. J. Kwon, H. Widiarti, D.-H. Cho, H. Lee, B. C. Jung, "Candidate BS list indication for reliability of femto ABS," IEEE C802.16m-09\/1937r1, Aug. 2009.
+- {{<span class="pubid">[S4]</span>}} {{<span class="me">B. M. Lee</span>}}, Y. C. Oh, J.-H. Kim, J.-S. Lee, S.-C. Lee, S.-Y. Pyun, H. Widiarti, Y. J. Kwon, D.-H. Cho, H. Lee, B. C. Jung, "LDO mode for interference management based on femto grouping," IEEE C802.16m-09\/1938r1, Aug. 2009.
+- {{<span class="pubid">[S3]</span>}} {{<span class="me">B. M. Lee</span>}}, Y. C. Oh, J.-H. Kim, J.-S. Lee, S.-Y. Pyun, J.-M. Moon, D.-H. Cho, H. Lee, M. S. Kang, B. C. Jung, "Scanning overhead reduction based on RSSI profiles," IEEE C802.16m-09\/1936r1, Aug. 2009.
+- {{<span class="pubid">[S2]</span>}} {{<span class="me">B. M. Lee</span>}}, D.-Y. Kwak, S. Y. Heo, Y. Tcha, J.-S. Lee, S.-C. Lee, S.-Y. Pyun, J.-Y. Kim, D.-H. Cho, M. S. Kang, H. Lee, B. C. Jung, "Blind scanning," IEEE C802.16m-09\/1401, Jul. 2009.
+- {{<span class="pubid">[S1]</span>}} S.-I. Kim, {{<span class="me">B. M. Lee</span>}}, et al., "Proposed IEEE 802.16m SDD text on scanning initiation and unauthorized AMS control for CSG femtocells," IEEE C802.16m-09\/1211, Jul. 2009.
+
+~~~
+{}{raw}
+</div>
+~~~
+

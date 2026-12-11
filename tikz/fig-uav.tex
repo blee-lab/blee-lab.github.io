@@ -1,0 +1,71 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{ispl-tikz}
+% UAV networks: (a) UAV-mounted RIS with SWIPT, (b) GNSS-aided mmWave beam prediction and tracking,
+% (c) UAV-assisted RF energy harvesting with NOMA over D2D links.
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+% ------------------------------------------------------------------ panels and ground
+\foreach \x/\w in {0/5.4,5.6/5.4,11.2/5.4}{
+  \fill[panel] (\x,0) rectangle ++(\w,7.0);
+  \begin{scope}
+    \clip[rounded corners=5pt] (\x,0) rectangle ++(\w,7.0);
+    \fill[ice!45] (\x,0.9) rectangle ++(\w,6.1);
+    \fill[leaf!14] (\x,0) rectangle ++(\w,0.9);
+  \end{scope}
+  \draw[fog,line width=0.8pt,rounded corners=5pt] (\x,0) rectangle ++(\w,7.0);
+  \draw[leaf!60!black,line width=0.8pt] (\x,0.9) -- ++(\w,0);
+}
+\node[ptitle] at (0.2,6.6) {(a) UAV-RIS with SWIPT};
+\node[ptitle] at (5.8,6.6) {(b) GNSS-aided beam tracking};
+\node[ptitle] at (11.4,6.6) {(c) UAV-assisted NOMA};
+
+% ------------------------------------------------------------------ (a) UAV-RIS + SWIPT
+\pic[scale=0.78] at (0.85,0.9) {bs};
+\pic[scale=0.85] at (2.35,0.9) {building};
+\pic[scale=1.2] at (4.35,0.95) {user=slate};
+\draw[slate!80,line width=0.9pt,dash pattern=on 3pt off 2.5pt] (1.15,2.0) -- (1.9,1.82);
+\draw[coral,line width=1.4pt] (1.84,1.72) -- (2.04,1.92) (1.84,1.92) -- (2.04,1.72);
+\draw[amber!90!coral,line width=1.2pt] (1.15,2.42) -- (2.2,4.55);
+\pic[scale=0.9] at (2.55,5.35) {uav};
+\draw[slate,line width=0.7pt] (2.55,5.23) -- (2.55,5.0);
+\pic[scale=1.0] at (2.55,4.82) {ris};
+\draw[flow=amber!90!coral,line width=1.2pt] (2.8,4.62) -- (4.3,1.55);
+\bolt[gold]{3.3,4.88}
+\node[lbl,anchor=west] at (3.5,4.88) {harvests};
+\node[lbl,anchor=west] at (3.5,4.5) {energy};
+\node[font=\small\bfseries,text=amber!80!coral!90!black,anchor=west] at (3.75,2.65) {data};
+\node[note] at (2.7,0.42) {TD3 learns RIS phases and power};
+
+% ------------------------------------------------------------------ (b) GNSS-aided mmWave beam tracking
+\pic[scale=0.78] at (6.35,0.9) {bs};
+\draw[-{Stealth[length=2.4mm]},slate,line width=0.9pt,dash pattern=on 1.5pt off 2.5pt] (7.3,4.62) -- (10.75,4.62);
+\fill[sky!45,opacity=0.8] (6.62,2.38) -- (8.45,4.45) -- (8.75,4.35) -- cycle;
+\draw[sky!90!navy,line width=0.9pt,dash pattern=on 3pt off 2pt] (6.62,2.38) -- (9.82,4.42) (6.62,2.38) -- (10.05,4.32);
+\pic[scale=0.85] at (8.6,4.62) {uav};
+\begin{scope}[opacity=0.35]\pic[scale=0.85] at (10.0,4.62) {uav};\end{scope}
+\node[note,anchor=south] at (10.0,4.88) {predicted};
+\pic[scale=0.85] at (6.95,5.95) {gps};
+\node[lbl,anchor=west] at (7.4,5.95) {GNSS};
+\draw[link=slate] (7.0,5.82) -- (8.45,4.85);
+\node[note] at (8.3,0.42) {DL predicts the next beam};
+
+% ------------------------------------------------------------------ (c) UAV-assisted RF-EH + NOMA over D2D
+\pic[scale=0.95] at (13.6,5.3) {uav};
+\draw[flow=amber!90!coral,line width=1.2pt,dash pattern=on 4pt off 2.5pt] (13.6,5.1) -- (13.6,3.05);
+\bolt[gold]{13.92,3.45}
+\node[lbl,anchor=east] at (13.45,4.15) {RF energy};
+\pic[scale=1.35] at (13.6,2.55) {iot=teal};
+\draw[flow=violet,line width=0.9pt] (13.3,2.45) -- (12.45,1.5);
+\draw[flow=violet,line width=1.8pt] (13.9,2.45) -- (15.3,1.5);
+\pic[scale=1.2] at (12.3,0.95) {iot=sky};
+\pic[scale=1.2] at (15.5,0.95) {iot=coral};
+\node[lbl,anchor=east] at (12.05,1.12) {near};
+\node[lbl,anchor=west] at (15.75,1.12) {far};
+% power-domain allocation
+\fill[sky!80!navy] (14.75,3.3) rectangle (14.97,3.62);
+\fill[coral] (15.07,3.3) rectangle (15.29,4.15);
+\draw[slate,line width=0.6pt] (14.65,3.3) -- (15.4,3.3);
+\node[lblsm,anchor=west] at (15.45,3.6) {power};
+\node[note] at (13.9,0.42) {D2D links with harvested energy};
+\end{tikzpicture}
+\end{document}

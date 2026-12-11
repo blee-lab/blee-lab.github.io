@@ -1,0 +1,34 @@
+# jemdoc: menu{MENU}{teaching.html}, nofooter
+# jemdoc: title{Teaching | Byung Moo Lee}
+= Teaching
+
+Courses taught at Sejong University since Fall 2016.
+
+~~~
+{}{raw}
+<h2>Graduate courses</h2>
+<table class="tbl">
+<tr><th>Course</th><th>Semesters</th></tr>
+<tr><td>Random Process for UAV</td><td>Spring 2026, Spring 2025, Spring 2024, Fall 2023, 2021</td></tr>
+<tr><td>Convergence Project A for Unmanned Vehicles <span class="small-note">(team teaching)</span></td><td>Spring 2026, Spring 2025</td></tr>
+<tr><td>Convergence Project B for Unmanned Vehicles <span class="small-note">(team teaching)</span></td><td>Fall 2024</td></tr>
+<tr><td>Advanced Project for Unmanned Vehicles <span class="small-note">(team teaching)</span></td><td>Spring 2026, Spring 2025, Fall 2024</td></tr>
+</table>
+<h2>Undergraduate courses</h2>
+<table class="tbl">
+<tr><th>Course</th><th>Semesters</th></tr>
+<tr><td>Communication Systems</td><td>Spring 2026, 2025, 2024, 2022, 2021, 2020, 2019</td></tr>
+<tr><td>Digital Communications</td><td>Fall 2025, 2024, 2023, 2021</td></tr>
+<tr><td>Linear Algebra</td><td>Fall 2025</td></tr>
+<tr><td>Probability and Statistics</td><td>Spring 2024</td></tr>
+<tr><td>Probability, Statistics, and Programming</td><td>Fall 2023, 2019, 2018</td></tr>
+<tr><td>Linear Algebra and Programming</td><td>Spring 2022, 2020, 2019, 2018</td></tr>
+<tr><td>Digital Signal Processing</td><td>Fall 2021, 2020, 2019</td></tr>
+<tr><td>Capstone Design</td><td>Spring 2021, Fall 2020, Spring 2020</td></tr>
+<tr><td>Discrete Mathematics and Programming</td><td>Fall 2018, 2017</td></tr>
+<tr><td>C Programming and Lab</td><td>Spring 2018, 2017</td></tr>
+<tr><td>Advanced C Programming and Lab</td><td>Fall 2017</td></tr>
+<tr><td>Introduction to Advanced Programming (Python)</td><td>Spring 2017</td></tr>
+<tr><td>Introduction to Programming (Python)</td><td>Fall 2016</td></tr>
+</table>
+~~~

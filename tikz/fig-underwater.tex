@@ -1,0 +1,57 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{ispl-tikz}
+% Underwater networks: acoustic links between gateways and AUVs, GNSS-free localization, multi-AUV RL for
+% data collection, underwater massive MIMO for seabed sensors, and an optical link with power transfer at a dock.
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\tikzset{ul/.style={draw=#1,fill=white,text=ink,rounded corners=3pt,font=\small,inner xsep=5pt,inner ysep=3pt,line width=0.8pt,align=center}}
+% ------------------------------------------------------------------ background
+\fill[ice!70] (0,6.4) rectangle (16.4,7.75);
+\shade[top color=sky!50,bottom color=deep!85] (0,1.0) rectangle (16.4,6.4);
+\fill[gold!22!fog] (0,0) rectangle (16.4,1.0);
+\fill[gold!22!fog] (0,1.0) .. controls (3,1.18) and (5.5,0.86) .. (8.2,1.04) .. controls (11,1.2) and (13.5,0.9) .. (16.4,1.05) -- (16.4,0.9) -- (0,0.9) -- cycle;
+\draw[white,line width=1pt,decorate,decoration={snake,amplitude=0.7pt,segment length=6pt}] (0,6.4) -- (16.4,6.4);
+
+% ------------------------------------------------------------------ surface: gateways and a UAV relay
+\pic[scale=1.1] at (1.9,6.42) {buoy};
+\pic[scale=1.0] at (14.2,6.42) {ship};
+\pic[scale=0.9] at (8.1,7.25) {uav};
+\draw[link=slate] (2.15,7.12) -- (7.5,7.25);
+\draw[link=slate] (8.7,7.25) -- (14.3,7.0);
+\node[lblsm,anchor=north] at (8.1,7.02) {UAV relay};
+
+% ------------------------------------------------------------------ AUVs and acoustic links
+\draw[white,line width=0.9pt,dash pattern=on 3pt off 2.5pt] (3.25,4.72) ellipse (1.15 and 0.58);
+\pic[scale=1.05] at (3.35,4.72) {auv};
+\pic[scale=1.05] at (8.0,3.95) {auv};
+\pic[scale=1.05] at (12.35,4.85) {auv};
+\draw[wave=white] (1.95,6.12) -- (2.95,5.1);
+\draw[wave=white] (4.45,4.55) -- (7.05,4.0);
+\draw[wave=white] (8.6,4.05) -- (11.4,4.78);
+\draw[wave=white] (14.0,6.1) -- (12.55,5.18);
+% optical link and wireless power transfer at the docking station
+\fill[teal!65,opacity=0.6] (12.95,4.85) -- (15.55,1.72) -- (15.05,1.6) -- cycle;
+\fill[slate!85,draw=ink!70,line width=0.6pt,rounded corners=2pt] (14.55,1.02) rectangle (15.95,1.62);
+\fill[leaf] (14.75,1.4) circle (0.06);
+\draw[white,line width=0.6pt] (15.0,1.32) -- (15.75,1.32);
+\bolt[gold]{16.12,1.55}
+% data collection by AUV 2 and seabed sensors
+\foreach \x in {1.3,2.0,2.7,6.3,7.0} \pic at (\x,1.02) {seasensor};
+\draw[link=gold!90!amber,line width=1pt] (7.75,3.7) .. controls (7.4,2.6) and (7.1,2.1) .. (7.0,1.5);
+% underwater massive MIMO array with seabed sensors
+\draw[slate,line width=0.9pt] (9.75,1.02) -- (9.95,1.4) -- (10.15,1.02);
+\fill[navy] (9.84,1.4) rectangle (10.06,3.05);
+\foreach \k in {0,...,6} \fill[gold] (9.89,{1.5+0.22*\k}) rectangle ++(0.12,0.13);
+\foreach \x in {10.95,11.6} {\pic at (\x,1.02) {seasensor}; \draw[gold!90!amber,line width=0.7pt] (10.06,2.2) -- (\x,1.45);}
+\pic at (8.95,1.02) {seasensor}; \draw[gold!90!amber,line width=0.7pt] (9.84,2.2) -- (8.95,1.45);
+
+% ------------------------------------------------------------------ labels (placed clear of every line)
+\node[ul=violet] at (8.2,5.68) {multi-AUV reinforcement learning: cooperative data collection};
+\node[ul=ocean] at (5.75,4.83) {acoustic links};
+\node[ul=slate] at (3.25,3.72) {localization without GNSS};
+\node[ul=navy] at (10.0,3.42) {underwater massive MIMO};
+\node[ul=teal] at (12.95,2.3) {optical link \&\\power transfer};
+\node[lbl,anchor=north] at (2.0,0.62) {seabed IoT sensors};
+\node[lbl,anchor=north] at (15.25,0.62) {docking station};
+\end{tikzpicture}
+\end{document}

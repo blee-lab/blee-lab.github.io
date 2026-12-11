@@ -1,0 +1,207 @@
+% ============================================================================
+%  ISPL (Intelligent Signal Processing Lab) -- shared TikZ style for homepage figures
+%  Compile each figure with:  xelatex fig-*.tex  (or bash build_figs.sh; needs the Fira Sans font)
+% ============================================================================
+\usepackage{fontspec}
+\setmainfont{Fira Sans}[BoldFont={Fira Sans SemiBold},ItalicFont={Fira Sans Italic},BoldItalicFont={Fira Sans SemiBold Italic}]
+\setsansfont{Fira Sans}[BoldFont={Fira Sans SemiBold},ItalicFont={Fira Sans Italic},BoldItalicFont={Fira Sans SemiBold Italic}]
+\newfontfamily\lightfont{Fira Sans Light}
+\newfontfamily\mediumfont{Fira Sans Medium}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric,shapes.misc,shapes.symbols,
+  decorations.pathmorphing,decorations.markings,decorations.pathreplacing,backgrounds,fit,
+  patterns,shadows,math,fadings,shadings,intersections}
+
+% no hyphenation inside figure labels
+\AtBeginDocument{\hyphenpenalty=10000\exhyphenpenalty=10000\tolerance=9000\emergencystretch=2em}
+
+% ---------------- palette ----------------
+\definecolor{ink}{HTML}{1F2A37}
+\definecolor{navy}{HTML}{1D3557}
+\definecolor{ocean}{HTML}{1F6F8B}
+\definecolor{deep}{HTML}{0B3C5D}
+\definecolor{teal}{HTML}{2A9D8F}
+\definecolor{sky}{HTML}{4EA8DE}
+\definecolor{ice}{HTML}{DCEFFB}
+\definecolor{coral}{HTML}{E76F51}
+\definecolor{amber}{HTML}{F4A261}
+\definecolor{gold}{HTML}{E9C46A}
+\definecolor{violet}{HTML}{6C5CE7}
+\definecolor{plum}{HTML}{8E44AD}
+\definecolor{leaf}{HTML}{52B788}
+\definecolor{slate}{HTML}{5C677D}
+\definecolor{mist}{HTML}{EEF2F6}
+\definecolor{fog}{HTML}{D5DCE4}
+\definecolor{paper}{HTML}{FFFFFF}
+
+\tikzset{
+  >={Stealth[length=2.6mm,width=1.9mm]},
+  every picture/.style={line cap=round,line join=round},
+  % text styles (10 pt base): keep labels at 9 pt or larger so they stay readable on the web
+  lbl/.style={font=\small,text=ink},
+  lblb/.style={font=\small\bfseries,text=ink},
+  lblsm/.style={font=\footnotesize,text=ink},
+  note/.style={font=\small,text=slate},
+  caps/.style={font=\footnotesize\bfseries,text=slate},
+  ptitle/.style={font=\normalsize\bfseries,text=navy,anchor=west},
+  title/.style={font=\large\bfseries,text=navy},
+  % boxes
+  tag/.style={draw=#1,fill=white,text=ink,rounded corners=3pt,font=\small,inner xsep=5pt,inner ysep=3pt,line width=0.7pt},
+  tag/.default=navy,
+  block/.style={draw=#1!85!black,fill=#1!12,rounded corners=3pt,line width=0.8pt,align=center,font=\small,text=ink,inner sep=4pt},
+  block/.default=navy,
+  sblock/.style={draw=#1!85!black,fill=#1!22,rounded corners=2pt,line width=0.7pt,align=center,font=\footnotesize,text=ink,inner sep=3pt},
+  sblock/.default=navy,
+  panel/.style={draw=fog,line width=0.8pt,rounded corners=5pt,fill=white},
+  % connectors (block diagrams use orthogonal routing: -| and |-)
+  flow/.style={-{Stealth[length=2.8mm,width=2mm]},line width=1pt,draw=#1},
+  flow/.default=ink,
+  link/.style={line width=0.9pt,draw=#1,dash pattern=on 3.5pt off 2.5pt},
+  link/.default=slate,
+  wave/.style={decorate,decoration={snake,amplitude=1pt,segment length=4.5pt,post length=2.5mm},line width=0.9pt,draw=#1},
+  wave/.default=ocean,
+  % white halo behind text that sits near drawn lines
+  halo/.style={fill=white,fill opacity=0.92,text opacity=1,inner sep=1.5pt,rounded corners=1.5pt},
+}
+
+% ---------------- icons (pics) ----------------
+\tikzset{
+  % --- LEO satellite ---
+  satellite/.pic={
+    \begin{scope}[rotate=-18]
+      \foreach \s in {-1,1}{
+        \draw[draw=navy,line width=0.5pt] (\s*0.28,0) -- (\s*0.42,0);
+        \fill[sky!70!navy] (\s*0.42,-0.22) rectangle (\s*1.18,0.22);
+        \foreach \x in {0.61,0.80,0.99} \draw[white,line width=0.35pt] (\s*\x,-0.22) -- (\s*\x,0.22);
+        \draw[white,line width=0.35pt] (\s*0.42,0) -- (\s*1.18,0);
+        \draw[navy,line width=0.6pt] (\s*0.42,-0.22) rectangle (\s*1.18,0.22);
+      }
+      \fill[gold!85!amber,draw=navy,line width=0.7pt,rounded corners=1.5pt] (-0.28,-0.3) rectangle (0.28,0.3);
+      \draw[navy,line width=0.6pt] (0,-0.3) -- (0,-0.46);
+      \fill[mist,draw=navy,line width=0.6pt] (-0.16,-0.46) arc[start angle=180,end angle=360,x radius=0.16,y radius=0.1] -- cycle;
+    \end{scope}
+  },
+  % --- quadcopter UAV ---
+  uav/.pic={
+    \draw[slate,line width=1.3pt] (-0.42,-0.16) -- (0.42,0.16) (-0.42,0.16) -- (0.42,-0.16);
+    \foreach \x/\y in {-0.42/0.16,0.42/0.16,-0.42/-0.16,0.42/-0.16}{
+      \fill[slate] (\x,\y) circle (0.045);
+      \fill[ink!25,opacity=0.9] (\x,\y+0.06) ellipse (0.25 and 0.045);
+      \draw[ink!60,line width=0.35pt] (\x,\y+0.06) ellipse (0.25 and 0.045);
+    }
+    \fill[navy,rounded corners=2pt] (-0.17,-0.1) rectangle (0.17,0.1);
+    \fill[sky] (0.02,-0.03) rectangle (0.13,0.05);
+  },
+  % --- base station tower with antenna panel ---
+  bs/.pic={
+    \draw[slate,line width=0.9pt] (-0.38,0) -- (0,1.55) -- (0.38,0);
+    \foreach \h/\w in {0.35/0.297,0.7/0.21,1.05/0.123}{
+      \draw[slate,line width=0.5pt] (-\w,\h) -- (\w,\h);
+    }
+    \draw[slate,line width=0.45pt] (-0.297,0.35) -- (0.21,0.7) (0.297,0.35) -- (-0.21,0.7) (-0.21,0.7) -- (0.123,1.05) (0.21,0.7) -- (-0.123,1.05);
+    \fill[navy,rounded corners=1pt] (-0.34,1.5) rectangle (0.34,2.05);
+    \foreach \i in {0,...,5}{\foreach \j in {0,...,3}{
+      \fill[gold] (-0.29+\i*0.105,1.555+\j*0.12) rectangle ++(0.07,0.075);
+    }}
+    \fill[slate] (-0.5,-0.04) rectangle (0.5,0.04);
+  },
+  % --- small IoT device ---
+  iot/.pic={
+    \fill[#1!18,draw=#1!80!black,line width=0.55pt,rounded corners=1.2pt] (-0.13,-0.11) rectangle (0.13,0.11);
+    \fill[#1!80!black] (0,0) circle (0.04);
+    \draw[#1!80!black,line width=0.45pt] (0.09,0.16) arc[start angle=-20,end angle=110,radius=0.07];
+    \draw[#1!80!black,line width=0.45pt] (0.12,0.2) arc[start angle=-20,end angle=110,radius=0.13];
+  },
+  iot/.default=teal,
+  % --- user (person) ---
+  user/.pic={
+    \fill[#1] (0,0.33) circle (0.11);
+    \fill[#1] (-0.17,0) .. controls (-0.17,0.2) and (-0.1,0.22) .. (0,0.22) .. controls (0.1,0.22) and (0.17,0.2) .. (0.17,0) -- cycle;
+  },
+  user/.default=slate,
+  % --- autonomous underwater vehicle ---
+  auv/.pic={
+    \fill[amber!90!coral,draw=ink!70,line width=0.6pt] (-0.62,-0.13) -- (0.38,-0.13) arc[start angle=-90,end angle=90,radius=0.13] -- (-0.62,0.13) -- cycle;
+    \fill[gold] (-0.05,-0.13) rectangle (0.05,0.13);
+    \fill[ink!75] (-0.62,0.13) -- (-0.78,0.27) -- (-0.7,0.13) -- cycle;
+    \fill[ink!75] (-0.62,-0.13) -- (-0.78,-0.27) -- (-0.7,-0.13) -- cycle;
+    \fill[ink!75] (-0.66,-0.035) rectangle (-0.78,0.035);
+    \draw[ink!75,line width=0.6pt] (-0.82,-0.1) -- (-0.82,0.1);
+    \fill[sky!60] (0.4,0.0) circle (0.055);
+    \draw[ink!70,line width=0.5pt] (0.1,0.13) -- (0.1,0.26);
+    \fill[ink!70] (0.1,0.27) circle (0.03);
+  },
+  % --- surface buoy gateway ---
+  buoy/.pic={
+    \fill[coral,draw=ink!70,line width=0.6pt] (-0.3,0) -- (0.3,0) -- (0.2,-0.22) -- (-0.2,-0.22) -- cycle;
+    \fill[white,draw=ink!70,line width=0.5pt] (-0.12,0) rectangle (0.12,0.34);
+    \fill[coral] (-0.12,0.12) rectangle (0.12,0.2);
+    \draw[ink!80,line width=0.6pt] (0,0.34) -- (0,0.62);
+    \fill[gold] (0,0.64) circle (0.04);
+    \draw[ink!70,line width=0.45pt] (0.08,0.62) arc[start angle=-30,end angle=60,radius=0.09];
+    \draw[ink!70,line width=0.45pt] (0.12,0.6) arc[start angle=-30,end angle=60,radius=0.16];
+  },
+  % --- ship ---
+  ship/.pic={
+    \fill[navy] (-0.75,0.0) -- (0.75,0.0) -- (0.55,-0.25) -- (-0.6,-0.25) -- cycle;
+    \fill[white,draw=navy,line width=0.5pt] (-0.35,0) rectangle (0.25,0.26);
+    \fill[sky!70] (-0.28,0.1) rectangle (-0.16,0.19) (-0.1,0.1) rectangle (0.02,0.19) (0.08,0.1) rectangle (0.2,0.19);
+    \draw[navy,line width=0.6pt] (0.05,0.26) -- (0.05,0.55);
+    \draw[navy,line width=0.45pt] (0.12,0.52) arc[start angle=-30,end angle=60,radius=0.1];
+  },
+  % --- RIS panel (n x m tiles) ---
+  ris/.pic={
+    \fill[ink!80,rounded corners=0.8pt] (-0.42,-0.16) rectangle (0.42,0.16);
+    \foreach \i in {0,...,6}{\foreach \j in {0,...,2}{
+      \pgfmathsetmacro{\c}{mod(\i+\j,3)==0 ? 85 : (mod(\i+\j,3)==1 ? 60 : 40)}
+      \fill[teal!\c!white] (-0.39+\i*0.112,-0.135+\j*0.093) rectangle ++(0.09,0.074);
+    }}
+  },
+  % --- building ---
+  building/.pic={
+    \fill[fog,draw=slate,line width=0.6pt] (-0.42,0) rectangle (0.42,1.7);
+    \foreach \i in {0,1,2}{\foreach \j in {0,...,5}{
+      \fill[white] (-0.32+\i*0.24,0.15+\j*0.25) rectangle ++(0.16,0.15);
+    }}
+  },
+  % --- car ---
+  car/.pic={
+    \fill[#1,rounded corners=1.5pt] (-0.42,0.06) rectangle (0.42,0.24);
+    \fill[#1,rounded corners=2pt] (-0.24,0.2) -- (-0.14,0.38) -- (0.16,0.38) -- (0.26,0.2) -- cycle;
+    \fill[sky!50] (-0.12,0.23) rectangle (0.0,0.34) (0.04,0.23) rectangle (0.16,0.34);
+    \fill[ink] (-0.24,0.06) circle (0.08) (0.24,0.06) circle (0.08);
+    \fill[fog] (-0.24,0.06) circle (0.035) (0.24,0.06) circle (0.035);
+  },
+  car/.default=coral,
+  % --- edge server ---
+  server/.pic={
+    \foreach \k in {0,1,2}{
+      \fill[navy!85,rounded corners=1pt] (-0.32,\k*0.24) rectangle (0.32,\k*0.24+0.2);
+      \fill[leaf] (0.2,\k*0.24+0.1) circle (0.03);
+      \draw[white,line width=0.4pt] (-0.24,\k*0.24+0.1) -- (0.05,\k*0.24+0.1);
+    }
+  },
+  % --- small seabed sensor ---
+  seasensor/.pic={
+    \fill[gold!90!amber,draw=ink!70,line width=0.5pt] (-0.12,0) rectangle (0.12,0.24);
+    \fill[ink!70] (-0.16,0) rectangle (0.16,0.05);
+    \draw[ink!70,line width=0.5pt] (0,0.24) -- (0,0.4);
+    \fill[coral] (0,0.41) circle (0.035);
+  },
+  % --- GNSS/GPS satellite (small) ---
+  gps/.pic={
+    \fill[slate] (-0.1,-0.1) rectangle (0.1,0.1);
+    \fill[sky!60!navy] (-0.42,-0.07) rectangle (-0.14,0.07) (0.14,-0.07) rectangle (0.42,0.07);
+    \draw[slate,line width=0.4pt] (-0.14,0) -- (-0.1,0) (0.1,0) -- (0.14,0);
+  },
+}
+
+% Lightning bolt (energy) symbol, size ~0.3
+\newcommand{\bolt}[2][gold]{%
+  \fill[#1,draw=ink!60,line width=0.35pt] ($(#2)+(0.04,0.18)$) -- ($(#2)+(-0.07,-0.01)$) -- ($(#2)+(0.0,-0.01)$) -- ($(#2)+(-0.05,-0.18)$) -- ($(#2)+(0.08,0.03)$) -- ($(#2)+(0.01,0.03)$) -- cycle;}
+
+% Greek / italic symbols typeset in the text font (Fira Sans) instead of math fonts
+\newcommand{\vtau}{\textit{τ}}
+\newcommand{\vnu}{\textit{ν}}
+\newcommand{\vth}{\textit{θ}}
+\newcommand{\vi}[1]{\textit{#1}}

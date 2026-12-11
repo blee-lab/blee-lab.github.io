@@ -1,0 +1,132 @@
+# jemdoc: menu{MENU}{research.html}, nofooter
+# jemdoc: title{Research | Byung Moo Lee}
+= Research
+
+ISPL studies how wireless networks can serve very large numbers of devices and fast-moving platforms on the ground, in the air, in space, and under the sea. We combine signal processing, optimization, and classical and quantum machine learning, and we aim for designs that remain reliable and energy-efficient at extreme scale and mobility. The six research thrusts below are summarized with illustrations and representative publications.
+
+~~~
+{}{raw}
+<p class="pub-toc">Thrusts: <a href="#mimo">1. Massive &amp; XL-MIMO</a> &middot; <a href="#wave">2. Delay&ndash;Doppler waveforms</a> &middot; <a href="#quantum">3. Quantum ML</a> &middot; <a href="#uav">4. UAV networks</a> &middot; <a href="#underwater">5. Underwater &amp; AUV</a> &middot; <a href="#ai">6. AI-native PHY</a> &middot; <a href="#earlier">Earlier research</a></p>
+<figure class="fig"><img src="figures/fig-overview.svg" alt="Overview of ISPL research: space, air, ground, and sea layers, each matched to a research thrust, with learning methods that control every layer" />
+<figcaption><b>Figure 1.</b> Research overview: intelligent space&ndash;air&ndash;ground&ndash;sea networks. Each layer is matched to a research thrust (delay&ndash;Doppler waveforms for LEO links, UAV networks, massive and XL-MIMO for massive IoT, and underwater networks), and AI-native and quantum learning methods control every layer.</figcaption></figure>
+<h2 id="mimo">1. Massive and XL-MIMO for massive IoT</h2>
+<div class="chips"><span class="chip">massive connectivity</span><span class="chip">RS reuse</span><span class="chip">power control</span><span class="chip">energy efficiency</span><span class="chip">cell-free</span><span class="chip">XL-MIMO</span></div>
+~~~
+
+How many low-power IoT devices can one massive MIMO base station serve, and at what energy cost? We develop a /systematic operation/ of massive MIMO for massive and industrial IoT: user scheduling and power control, reference-signal (RS) reuse and RS-overhead reduction, sectorized RS reuse, cell-free operation, and a blocking-probability analysis that quantifies the capacity of a massive MIMO IoT system. Recent work extends these ideas to high-density line-of-sight channels and to extremely large arrays (XL-MIMO), where a device may lie in the near field (spherical wavefronts) or in the far field (planar wavefronts).
+
+A recurring design metric is the energy efficiency in bits per joule, where $R_k$ and $p_k$ are the rate and transmit power of device $k$, $\eta$ is the amplifier efficiency, and $P_{\mathrm{c}}$ is the circuit power:
+\(
+\mathrm{EE} \;=\; \frac{\sum_{k=1}^{K} R_k}{\frac{1}{\eta}\sum_{k=1}^{K} p_k \;+\; P_{\mathrm{c}}}.
+\)
+
+~~~
+{}{raw}
+<figure class="fig"><img src="figures/fig-mimo.svg" alt="Sectorized reference-signal reuse, the coherence-block layout, and XL-MIMO near- and far-field channels" />
+<figcaption><b>Figure 2.</b> (a) A massive MIMO cell whose three sectors reuse the same reference-signal (pilot) set, so more devices share one pilot budget. (b) The resulting coherence block: the same four uplink pilots in every sector, followed by uplink and downlink data. (c) An extra-large array sees near-field users through spherical wavefronts and far-field users through planar wavefronts, which calls for hybrid-field channel estimation.</figcaption></figure>
+~~~
+
+*Representative publications*
+#include{_rep_mimo.jemdoc}
+
+~~~
+{}{raw}
+<h2 id="wave">2. Delay&ndash;Doppler waveforms for high-mobility and non-terrestrial networks</h2>
+<div class="chips"><span class="chip">OTFS</span><span class="chip">chirp spread spectrum</span><span class="chip">LEO satellites</span><span class="chip">SLAC</span><span class="chip">PNT</span><span class="chip">PAPR reduction</span></div>
+~~~
+
+High-speed vehicles, UAVs, and low-Earth-orbit (LEO) satellites experience large, time-varying Doppler shifts that break the subcarrier orthogonality of OFDM. Orthogonal time frequency space (OTFS) modulation places symbols on the delay--Doppler (DD) grid, where a doubly dispersive channel appears as a few sparse, quasi-static taps. We study OTFS together with emerging technologies for high-mobility IoT, and chirp-based (CSS) pilots that resolve range--Doppler coupling, so that one waveform supports /simultaneous localization and communication/ (SLAC) and positioning, navigation, and timing on LEO links. This line builds on our long record in multicarrier waveform design: PAPR reduction (SLM, PTS, clipping and filtering) and power-amplifier pre-distortion.
+
+With integer delay and Doppler indices, each path $i$ simply shifts the transmitted DD frame $x$ by its delay index $\ell_i$ and Doppler index $k_i$ (up to a phase term):
+\(
+y[k,\ell] \;\approx\; \sum_{i=1}^{P} h_i\, x\big[[k-k_i]_N,\,[\ell-\ell_i]_M\big] \;+\; w[k,\ell].
+\)
+
+~~~
+{}{raw}
+<figure class="fig"><img src="figures/fig-otfs.svg" alt="OTFS transceiver chain, chirps in the time-frequency plane, a high-mobility LEO link, and the delay-Doppler grid" />
+<figcaption><b>Figure 3.</b> Top: the OTFS transceiver chain. (a) Up- and down-chirps in the time&ndash;frequency plane. (b) A high-mobility LEO link in which delay maps to range and Doppler to range-rate. (c) The delay&ndash;Doppler grid (Doppler on the horizontal axis, delay on the vertical axis) with an embedded pilot, a guard region, and sparse channel taps.</figcaption></figure>
+~~~
+
+*Representative publications*
+#include{_rep_wave.jemdoc}
+
+~~~
+{}{raw}
+<h2 id="quantum">3. Quantum machine learning for wireless networks</h2>
+<div class="chips"><span class="chip">quantum RL</span><span class="chip">quantum deep RL</span><span class="chip">variational quantum circuits</span><span class="chip">resource allocation</span></div>
+~~~
+
+Resource allocation in 6G networks, over power, spectrum, beams, and trajectories, leads to large coupled decision problems. We investigate /hybrid quantum--classical reinforcement learning/, in which a variational quantum circuit (VQC) encodes the network state and returns action values, while a classical optimizer trains the circuit parameters. Our two surveys in /IEEE Communications Surveys & Tutorials/ review quantum (deep) reinforcement learning for resource allocation in future wireless networks and for UAV-enhanced next-generation communications, together with open research problems. Current directions include quantum-assisted sensing, navigation, and security for networks that operate without GNSS.
+
+In a VQC-based agent, the action value is the expectation of an observable $O_a$ measured after the parameterized circuit $U(s,\boldsymbol\theta)$:
+\(
+Q_{\boldsymbol\theta}(s,a) \;=\; \langle 0|\, U^{\dagger}(s,\boldsymbol\theta)\, O_a\, U(s,\boldsymbol\theta)\, |0\rangle .
+\)
+
+~~~
+{}{raw}
+<figure class="fig"><img src="figures/fig-qrl.svg" alt="Hybrid quantum-classical reinforcement learning agent for a UAV-assisted network" />
+<figcaption><b>Figure 4.</b> A hybrid quantum&ndash;classical RL agent for a UAV-assisted network: the state is angle-encoded into qubits, processed by variational layers with entangling gates, and measured to obtain Q-values; a classical optimizer updates the circuit parameters from the reward and the temporal-difference loss, and the chosen action sets transmit power, beams, the UAV trajectory, and spectrum.</figcaption></figure>
+~~~
+
+*Representative publications*
+#include{_rep_quantum.jemdoc}
+
+~~~
+{}{raw}
+<h2 id="uav">4. UAV and aerial networks</h2>
+<div class="chips"><span class="chip">UAV-RIS</span><span class="chip">SWIPT</span><span class="chip">mmWave beam tracking</span><span class="chip">NOMA</span><span class="chip">energy harvesting</span><span class="chip">swarms</span></div>
+~~~
+
+UAVs can bring base stations, relays, or reconfigurable intelligent surfaces (RIS) to where coverage is needed. We design learning-based control for UAV-mounted RIS with simultaneous wireless information and power transfer (SWIPT) using the TD3 algorithm, GPS-aided deep learning that predicts and tracks mmWave beams for moving UAVs, and UAV-assisted NOMA with RF energy harvesting for device-to-device (D2D) sensor networks, together with joint trajectory and resource optimization. Our surveys cover UAV-assisted RIS and NOMA for UAV networks. Ongoing work addresses drone swarms and connectivity for eVTOL and urban air mobility.
+
+~~~
+{}{raw}
+<figure class="fig"><img src="figures/fig-uav.svg" alt="UAV-RIS with SWIPT, GNSS-aided mmWave beam tracking, and UAV-assisted NOMA over D2D links" />
+<figcaption><b>Figure 5.</b> (a) A UAV-mounted RIS harvests energy and reflects data around a blocked link (SWIPT controlled by TD3). (b) GNSS positions let a deep-learning model predict the next mmWave beam for a moving UAV. (c) A UAV powers a sensor node by RF energy transfer, and the node serves near and far nodes over D2D links with power-domain NOMA.</figcaption></figure>
+~~~
+
+*Representative publications*
+#include{_rep_uav.jemdoc}
+
+~~~
+{}{raw}
+<h2 id="underwater">5. Underwater IoT and multi-AUV systems</h2>
+<div class="chips"><span class="chip">acoustic channels</span><span class="chip">optical links</span><span class="chip">multi-AUV MARL</span><span class="chip">underwater massive MIMO</span><span class="chip">GNSS-free localization</span></div>
+~~~
+
+Underwater networks for offshore infrastructure and ocean monitoring must work with slow, narrowband acoustic links, short-range optical links, and no GNSS. We have developed underwater acoustic channel models and ranging methods for IoT networks, massive MIMO for underwater industrial IoT, AUV navigation for inspection and data acquisition in underwater sensor networks, energy-aware multi-agent reinforcement learning (MARL) for coordinated data collection by multiple AUVs, and low-cost visual communication for diver-assist AUVs. Our surveys cover unmanned underwater vehicles, underwater wireless power and data transfer, and MARL for multi-AUV control. Current directions include establishing communication and localization together, without GNSS, for AUV swarms.
+
+~~~
+{}{raw}
+<figure class="fig"><img src="figures/fig-underwater.svg" alt="Underwater networks with surface gateways, AUVs, acoustic and optical links, an underwater massive MIMO array, and seabed sensors" />
+<figcaption><b>Figure 6.</b> Underwater networks: acoustic links connect surface gateways and AUVs; AUVs localize without GNSS and cooperate through multi-agent reinforcement learning to collect data from seabed sensors; an underwater massive MIMO array serves seabed IoT; and a short optical link with wireless power transfer serves a docking station.</figcaption></figure>
+~~~
+
+*Representative publications*
+#include{_rep_underwater.jemdoc}
+
+~~~
+{}{raw}
+<h2 id="ai">6. AI-native physical layer and edge intelligence</h2>
+<div class="chips"><span class="chip">modulation classification</span><span class="chip">DL receivers</span><span class="chip">CSI-based beamforming</span><span class="chip">localization</span><span class="chip">transformers</span><span class="chip">federated learning</span></div>
+~~~
+
+We augment or replace hand-designed receiver blocks with learned models: robust and efficient automatic modulation classification (AMC), deep-learning denoising and detection for MIMO-NOMA, CSI-based beamforming and localization with multi-task learning and adaptive CSI filtering, and transformer-based hybrid-field channel estimation for XL-MIMO with MIMO-aware patching and spatial--spectral encoding. Federated learning keeps raw data on the devices while a shared model is trained, as reviewed in our survey of federated learning for mmWave massive MIMO.
+
+~~~
+{}{raw}
+<figure class="fig"><img src="figures/fig-aiphy.svg" alt="AI-native physical layer with preprocessing, a shared deep encoder, task heads, and federated learning" />
+<figcaption><b>Figure 7.</b> An AI-native receiver: IQ samples, pilots/CSI, and side information are preprocessed and fed to a shared deep encoder (MIMO-aware patching, spatial&ndash;spectral encoding, and attention) with task heads for AMC, channel estimation, beamforming, localization, and MIMO-NOMA detection; federated learning trains the model at the edge.</figcaption></figure>
+~~~
+
+*Representative publications*
+#include{_rep_ai.jemdoc}
+
+~~~
+{}{raw}
+<h2 id="earlier">Earlier research (2004&ndash;2016)</h2>
+~~~
+
+At UC Irvine and in industry, Prof. Lee worked on PAPR reduction and power-amplifier linearization for OFDM and MIMO-OFDM, impulse-postfix OFDM, spectrum-mask-aware guard-band design for cognitive radio, energy-efficient base stations with large-scale antenna systems (GreenTouch LSAS), self-organizing networks and femtocells for IEEE 802.16m, and Wi-Fi Display (Miracast R2) and the Device Provisioning Protocol in the Wi-Fi Alliance. See the [/patents.html patents and standard contributions] for details.

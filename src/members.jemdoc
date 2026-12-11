@@ -1,0 +1,36 @@
+# jemdoc: menu{MENU}{members.html}, nofooter
+# jemdoc: title{Lab Members | Byung Moo Lee}
+= Lab Members
+
+~~~
+{}{raw}
+<h2>Principal investigator</h2>
+<div class="pcards wide">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=JetBrains+Mono&amp;display=swap">
+<div class="pcard"><p class="nm">Byung Moo Lee</p><p class="role">Professor &middot; IEEE Senior Member</p><p class="aff">Dept. of Artificial Intelligence and Robotics, Sejong University<br>blee [at] sejong [dot] ac [dot] kr</p><p class="desc">Director of ISPL. Wireless communications, signal processing, and machine learning.</p></div>
+</div>
+<h2>Current students</h2>
+<div class="pcards">
+<div class="pcard"><p class="nm">Annisa Anggun Puspitasari</p><p class="role">Ph.D. Student</p><p class="aff">Dept. of Artificial Intelligence and Robotics</p><p class="desc">Reinforcement learning for RIS- and UAV-assisted networks, SWIPT, and quantum RL.</p></div>
+<div class="pcard"><p class="nm">Meyra Chusna Mayarakaca</p><p class="role">Ph.D. Student</p><p class="aff">Dept. of Artificial Intelligence and Robotics</p><p class="desc">NOMA and UAV-assisted sensor networks, deep-learning MIMO detection, and XL-MIMO channel estimation.</p></div>
+<div class="pcard"><p class="nm">Gia Vuong Nguyen</p><p class="role">Ph.D. Student</p><p class="aff">Dept. of Artificial Intelligence and Robotics</p><p class="desc">Quantum-enhanced semantic communication and joint source&ndash;channel coding.</p></div>
+</div>
+<h2>Alumni</h2>
+<table class="tbl">
+<tr><th>Name</th><th>Current position</th></tr>
+<tr><td>Ni Made Erma Pratiwi Astiti</td><td>Graduate student researcher, Yonsei University</td></tr>
+<tr><td>Arif Wibisono</td><td>Assistant Professor, Universitas PGRI Semarang (UPGRIS)</td></tr>
+<tr><td>Redi Ramli</td><td>Member of technical staff, Singapore Institute of Technology</td></tr>
+<tr><td>Mikael Ade Krisna Respati</td><td>Member of technical staff, Friendcom</td></tr>
+<tr><td>Vendi Ardianto Nugroho</td><td>Member of technical staff, Insignia</td></tr>
+<tr><td>To Truong An</td><td>Graduate student researcher, Queen's University Belfast, U.K.</td></tr>
+<tr><td>Tran Van Tung</td><td>Member of technical staff, LG Innotek</td></tr>
+<tr><td>SeungHyun Oh</td><td>Graduate student researcher, Korea University</td></tr>
+<tr><td>TaeSeung Lee</td><td>Graduate student researcher, Korea University</td></tr>
+<tr><td>Pham Tuan Kiet</td><td>Graduate student researcher, Chung-Ang University</td></tr>
+<tr><td>Jiwon Ryu</td><td>Graduate student researcher, New York University</td></tr>
+<tr><td>JeongHyun Hwang</td><td>Member of technical staff, Samsung Research</td></tr>
+<tr><td>SeongBin Kim</td><td>Signal Officer, Republic of Korea Army</td></tr>
+<tr><td>HyunTack Cho</td><td>Member of technical staff, Hana Financial Group</td></tr>
+</table>
+~~~

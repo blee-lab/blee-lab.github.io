@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="generator" content="jemdoc+MathJax" />
+<meta name="author" content="Byung Moo Lee" />
+<meta name="description" content="Byung Moo Lee, Professor at Sejong University and director of the Intelligent Signal Processing Lab (ISPL): massive MIMO, OTFS and delay-Doppler waveforms, quantum machine learning, UAV and underwater networks." />
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="css/jemdoc.css" type="text/css" />
+<link rel="stylesheet" href="css/ispl.css" type="text/css" />
+<title>Research | Byung Moo Lee</title>
+<!-- MathJax 3: inline \( ... \), display \[ ... \] -->
+<script>
+window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] }, chtml: { scale: 0.95 } };
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+<table summary="Table for page layout." id="tlayout">
+<tr valign="top">
+<td id="layout-menu">
+<div id="menu-brand"><a href="index.html"><img src="images/ispl-mark.svg" alt="ISPL" /></a><span>Intelligent Signal<br />Processing Lab</span></div>
+<div class="menu-category">Byung Moo Lee</div>
+<div class="menu-item"><a href="index.html">Home</a></div>
+<div class="menu-item"><a href="research.html" class="current">Research</a></div>
+<div class="menu-item"><a href="publications.html">Publications</a></div>
+<div class="menu-item"><a href="patents.html">Patents&nbsp;&amp;&nbsp;Standards</a></div>
+<div class="menu-item"><a href="projects.html">Projects</a></div>
+<div class="menu-item"><a href="teaching.html">Teaching</a></div>
+<div class="menu-item"><a href="members.html">Lab&nbsp;Members</a></div>
+<div class="menu-item"><a href="cv.html">Biography&nbsp;&amp;&nbsp;CV</a></div>
+<div class="menu-category">Links</div>
+<div class="menu-item"><a href="https://scholar.google.com/citations?user=T7lJFB0AAAAJ&hl=en" target="_blank" rel="noopener">Google&nbsp;Scholar</a></div>
+<div class="menu-item"><a href="https://www.sejong.ac.kr/" target="_blank" rel="noopener">Sejong&nbsp;University</a></div>
+</td>
+<td id="layout-content">
+<div id="toptitle">
+<h1>Research</h1>
+</div>
+<p>ISPL studies how wireless networks can serve very large numbers of devices and fast-moving platforms on the ground, in the air, in space, and under the sea. We combine signal processing, optimization, and classical and quantum machine learning, and we aim for designs that remain reliable and energy-efficient at extreme scale and mobility. The six research thrusts below are summarized with illustrations and representative publications.
+</p>
+<p class="pub-toc">Thrusts: <a href="#mimo">1. Massive &amp; XL-MIMO</a> &middot; <a href="#wave">2. Delay&ndash;Doppler waveforms</a> &middot; <a href="#quantum">3. Quantum ML</a> &middot; <a href="#uav">4. UAV networks</a> &middot; <a href="#underwater">5. Underwater &amp; AUV</a> &middot; <a href="#ai">6. AI-native PHY</a> &middot; <a href="#earlier">Earlier research</a></p>
+<figure class="fig"><img src="figures/fig-overview.svg" alt="Overview of ISPL research: space, air, ground, and sea layers, each matched to a research thrust, with learning methods that control every layer" />
+<figcaption><b>Figure 1.</b> Research overview: intelligent space&ndash;air&ndash;ground&ndash;sea networks. Each layer is matched to a research thrust (delay&ndash;Doppler waveforms for LEO links, UAV networks, massive and XL-MIMO for massive IoT, and underwater networks), and AI-native and quantum learning methods control every layer.</figcaption></figure>
+<h2 id="mimo">1. Massive and XL-MIMO for massive IoT</h2>
+<div class="chips"><span class="chip">massive connectivity</span><span class="chip">RS reuse</span><span class="chip">power control</span><span class="chip">energy efficiency</span><span class="chip">cell-free</span><span class="chip">XL-MIMO</span></div>
+<p>How many low-power IoT devices can one massive MIMO base station serve, and at what energy cost? We develop a <i>systematic operation</i> of massive MIMO for massive and industrial IoT: user scheduling and power control, reference-signal (RS) reuse and RS-overhead reduction, sectorized RS reuse, cell-free operation, and a blocking-probability analysis that quantifies the capacity of a massive MIMO IoT system. Recent work extends these ideas to high-density line-of-sight channels and to extremely large arrays (XL-MIMO), where a device may lie in the near field (spherical wavefronts) or in the far field (planar wavefronts).
+</p>
+<p>A recurring design metric is the energy efficiency in bits per joule, where \(R_k\) and \(p_k\) are the rate and transmit power of device \(k\), \(\eta\) is the amplifier efficiency, and \(P_{\mathrm{c}}\) is the circuit power:
+</p>
+<p style="text-align:center">
+\[
+\mathrm{EE} \;=\; \frac{\sum_{k=1}^{K} R_k}{\frac{1}{\eta}\sum_{k=1}^{K} p_k \;+\; P_{\mathrm{c}}}.
+\]
+</p><figure class="fig"><img src="figures/fig-mimo.svg" alt="Sectorized reference-signal reuse, the coherence-block layout, and XL-MIMO near- and far-field channels" />
+<figcaption><b>Figure 2.</b> (a) A massive MIMO cell whose three sectors reuse the same reference-signal (pilot) set, so more devices share one pilot budget. (b) The resulting coherence block: the same four uplink pilots in every sector, followed by uplink and downlink data. (c) An extra-large array sees near-field users through spherical wavefronts and far-field users through planar wavefronts, which calls for hybrid-field channel estimation.</figcaption></figure>
+<p><b>Representative publications</b>
+
+</p>
+<ul>
+<li><p><span class="me">B. M. Lee</span>*, “Enhancing Hyper-Connectivity in High-Density LoS Channels for Massive MIMO IoT Systems,” <i>IEEE Transactions on Consumer Electronics</i>, May 2026. <span class="badge">TCE</span> <a class="doi" href="https://doi.org/10.1109/TCE.2026.3663562" target="_blank" rel="noopener">[DOI]</a>
+</p>
+</li>
+<li><p><span class="me">B. M. Lee</span>* and H. Yang, “Supporting Massive IoT Connectivity With Sectorized Massive MIMO,” <i>IEEE Transactions on Green Communications and Networking</i>, Dec. 2025. <span class="badge">TGCN</span> <a class="doi" href="https://doi.org/10.1109/TGCN.2025.3548634" target="_blank" rel="noopener">[DOI]</a>
+</p>
+</li>
+<li><p><span class="me">B. M. Lee</span>*, “Efficient Resource Management for Massive MIMO in High-Density Massive IoT Networks,” <i>IEEE Transactions on Mobile Computing</i>, Mar. 2025. <span class="badge top">TMC</span> <a class="doi" href="https://doi.org/10.1109/TMC.2024.3486712" target="_blank" rel="noopener">[DOI]</a>
+</p>
+</li>
+<li><p><span class="me">B. M. Lee</span>*, “Massive MIMO for Massive Industrial Internet of Things Networks: Operation, Performance, and Challenges,” <i>IEEE Transactions on Cognitive Communications and Networking</i>, Dec. 2024. <span class="badge">TCCN</span> <a class="doi" href="https://doi.org/10.1109/TCCN.2024.3392739" target="_blank" rel="noopener">[DOI]</a>
+</p>
+</li>
+<li><p><span class="me">B. M. Lee</span>* and H. Yang, “A Sectorized RS Reuse Massive MIMO for Massive IoT Networks,” <i>IEEE Transactions on Mobile Computing</i>, May 2024. <span class="badge top">TMC</span> <a class="doi" href="https://doi.org/10.1109/TMC.2023.3298577" target="_blank" rel="noopener">[DOI]</a>
+</p>
+</li>
+<li><p><span class="me">B. M. Lee</span>*, “Cell-Free Massive MIMO for Massive Low-Power Internet of Things Networks,” <i>IEEE Internet of Things Journal</i>, May 2022. <span class="badge">IoT-J</span> <a class="doi" href="https://doi.org/10.1109/JIOT.2021.3112195" target="_blank" rel="noopener">[DOI]</a>
+</p>
+</li>
+<li><p><span class="me">B. M. Lee</span>* and H. Yang, “Massive MIMO for Industrial Internet of Things in Cyber-Physical Systems,” <i>IEEE Transactions on Industrial Informatics</i>, Jun. 2018. <span class="badge">TII</span> <a class="doi" href="https://doi.org/10.1109/TII.2017.2787988" target="_blank" rel="noopener">[DOI]</a>
+</p>
+</li>
+</ul>
+<h2 id="wave">2. Delay&ndash;Doppler waveforms for high-mobility and non-terrestrial networks</h2>
+<div class="chips"><span class="chip">OTFS</span><span class="chip">chirp spread spectrum</span><span class="chip">LEO satellites</span><span class="chip">SLAC</span><span class="chip">PNT</span><span class="chip">PAPR reduction</span></div>
+<p>High-speed vehicles, UAVs, and low-Earth-orbit (LEO) satellites experience large, time-varying Doppler shifts that break the subcarrier orthogonality of OFDM. Orthogonal time frequency space (OTFS) modulation places symbols on the delay&ndash;Doppler (DD) grid, where a doubly dispersive channel appears as a few sparse, quasi-static taps. We study OTFS together with emerging technologies for high-mobility IoT, and chirp-based (CSS) pilots that resolve range&ndash;Doppler coupling, so that one waveform supports <i>simultaneous localization and communication</i> (SLAC) and positioning, navigation, and timing on LEO links. This line builds on our long record in multicarrier waveform design: PAPR reduction (SLM, PTS, clipping and filtering) and power-amplifier pre-distortion.
+</p>
+<p>With integer delay and Doppler indices, each path \(i\) simply shifts the transmitted DD frame \(x\) by its delay index \(\ell_i\) and Doppler index \(k_i\) (up to a phase term):
+</p>
+<p style="text-align:center">
+\[
+y[k,\ell] \;\approx\; \sum_{i=1}^{P} h_i\, x\big[[k-k_i]_N,\,[\ell-\ell_i]_M\big] \;+\; w[k,\ell].
+\]
+</p><figure class="fig"><img src="figures/fig-otfs.svg" alt="OTFS transceiver chain, chirps in the time-frequency plane, a high-mobility LEO link, and the delay-Doppler grid" />
+<figcaption><b>Figure 3.</b> Top: the OTFS transceiver chain. (a) Up- and down-chirps in the time&ndash;frequency plane. (b) A high-mobility LEO link in which delay maps to range and Doppler to range-rate. (c) The delay&ndash;Doppler grid (Doppler on the horizontal axis, delay on the vertical axis) with an embedded pilot, a guard region, and sparse channel taps.</figcaption></figure>
+<p><b>Representative publications</b>
+
+</p>
+<ul>
+<li><p><span class="me">B. M. Lee</span>*, “OTFS with Emerging Technologies for High-Mobility IoT Networks,” <i>IEEE Communications Magazine</i>, Oct. 2026. <span class="badge top">ComMag</span> <a class="doi" href="https://doi.org/10.1109/MCOM.001.2500329" target="_blank" rel="noopener">[DOI]</a>
+</p>
+</li>
+<li><p><span class="me">B. M. Lee</span>*, “Energy Efficient Selected Mapping Schemes Based on Antenna Grouping for Industrial Massive MIMO-OFDM Antenna Systems,” <i>IEEE Transactions on Industrial Informatics</i>, Nov. 2018. <span class="badge">TII</span> <a class="doi" href="https://doi.org/10.1109/TII.2018.2803118" target="_blank" rel="noopener">[DOI]</a>
+</p>
+</li>
+<li><p><span class="me">B. M. Lee</span> and Y. Kim, “An Adaptive Clipping and Filtering Technique for PAPR Reduction of OFDM Signals,” <i>Circuits, Systems, and Signal Processing</i>, Jun. 2013. <span class="badge">CSSP</span> <a class="doi" href="https://doi.org/10.1007/s00034-012-9512-0" target="_blank" rel="noopener">[DOI]</a>
+</p>
+</li>
+<li><p><span class="me">B. M. Lee</span> and R. J. P. de Figueiredo, “MIMO-OFDM PAPR Reduction by Selected Mapping Using Side Information Power Allocation,” <i>Digital Signal Processing</i>, Mar. 2010. <span class="badge">DSP</span> <a class="doi" href="https://doi.org/10.1016/j.dsp.2009.06.025" target="_blank" rel="noopener">[DOI]</a>
+</p>
+</li>
+<li><p><span class="me">B. M. Lee</span> and R. J. P. de Figueiredo, “Adaptive Pre-Distorters for Linearization of High Power Amplifiers in OFDM Wireless Communications,” <i>Circuits, Systems, and Signal Processing</i>, Feb. 2006. <span class="badge">CSSP</span> <a class="doi" href="https://doi.org/10.1007/s00034-004-0901-x" target="_blank" rel="noopener">[DOI]</a>
+</p>
+</li>
+</ul>
+<h2 id="quantum">3. Quantum machine learning for wireless networks</h2>
+<div class="chips"><span class="chip">quantum RL</span><span class="chip">quantum deep RL</span><span class="chip">variational quantum circuits</span><span class="chip">resource allocation</span></div>
+<p>Resource allocation in 6G networks, over power, spectrum, beams, and trajectories, leads to large coupled decision problems. We investigate <i>hybrid quantum&ndash;classical reinforcement learning</i>, in which a variational quantum circuit (VQC) encodes the network state and returns action values, while a classical optimizer trains the circuit parameters. Our two surveys in <i>IEEE Communications Surveys &amp; Tutorials</i> review quantum (deep) reinforcement learning for resource allocation in future wireless networks and for UAV-enhanced next-generation communications, together with open research problems. Current directions include quantum-assisted sensing, navigation, and security for networks that operate without GNSS.
+</p>
+<p>In a VQC-based agent, the action value is the expectation of an observable \(O_a\) measured after the parameterized circuit \(U(s,\boldsymbol\theta)\):
+</p>
+<p style="text-align:center">
+\[
+Q_{\boldsymbol\theta}(s,a) \;=\; \langle 0|\, U^{\dagger}(s,\boldsymbol\theta)\, O_a\, U(s,\boldsymbol\theta)\, |0\rangle .
+\]
+</p><figure class="fig"><img src="figures/fig-qrl.svg" alt="Hybrid quantum-classical reinforcement learning agent for a UAV-assisted network" />
+<figcaption><b>Figure 4.</b> A hybrid quantum&ndash;classical RL agent for a UAV-assisted network: the state is angle-encoded into qubits, processed by variational layers with entangling gates, and measured to obtain Q-values; a classical optimizer updates the circuit parameters from the reward and the temporal-difference loss, and the chosen action sets transmit power, beams, the UAV trajectory, and spectrum.</figcaption></figure>
+<p><b>Representative publications</b>
+
+</p>
+<ul>
+<li><p>A. A. Puspitasari and <span class="me">B. M. Lee</span>*, “Quantum Reinforcement Learning for UAV-Enhanced Next-Generation Wireless Communications,” <i>IEEE Communications Surveys &amp; Tutorials</i>, Jan. 2026. <span class="badge top">COMST</span> <a class="doi" href="https://doi.org/10.1109/COMST.2025.3632908" target="_blank" rel="noopener">[DOI]</a>
+</p>
+</li>
+<li><p>N. M. E. P. Astiti and <span class="me">B. M. Lee</span>*, “A Survey of Quantum Deep Reinforcement Learning for Resource Allocation in Future Wireless Networks,” <i>IEEE Communications Surveys &amp; Tutorials</i>, Jan. 2026. <span class="badge top">COMST</span> <a class="doi" href="https://doi.org/10.1109/COMST.2025.3638435" target="_blank" rel="noopener">[DOI]</a>
+</p>
+</li>
+</ul>
+<h2 id="uav">4. UAV and aerial networks</h2>
+<div class="chips"><span class="chip">UAV-RIS</span><span class="chip">SWIPT</span><span class="chip">mmWave beam tracking</span><span class="chip">NOMA</span><span class="chip">energy harvesting</span><span class="chip">swarms</span></div>
+<p>UAVs can bring base stations, relays, or reconfigurable intelligent surfaces (RIS) to where coverage is needed. We design learning-based control for UAV-mounted RIS with simultaneous wireless information and power transfer (SWIPT) using the TD3 algorithm, GPS-aided deep learning that predicts and tracks mmWave beams for moving UAVs, and UAV-assisted NOMA with RF energy harvesting for device-to-device (D2D) sensor networks, together with joint trajectory and resource optimization. Our surveys cover UAV-assisted RIS and NOMA for UAV networks. Ongoing work addresses drone swarms and connectivity for eVTOL and urban air mobility.
+</p>
+<figure class="fig"><img src="figures/fig-uav.svg" alt="UAV-RIS with SWIPT, GNSS-aided mmWave beam tracking, and UAV-assisted NOMA over D2D links" />
+<figcaption><b>Figure 5.</b> (a) A UAV-mounted RIS harvests energy and reflects data around a blocked link (SWIPT controlled by TD3). (b) GNSS positions let a deep-learning model predict the next mmWave beam for a moving UAV. (c) A UAV powers a sensor node by RF energy transfer, and the node serves near and far nodes over D2D links with power-domain NOMA.</figcaption></figure>
+<p><b>Representative publications</b>
+
+</p>
+<ul>
+<li><p>A. A. Puspitasari and <span class="me">B. M. Lee</span>*, “TD3 Algorithm-Based SWIPT with UAV-RIS Assistance for MIMO Communication,” <i>IEEE Transactions on Vehicular Technology</i>, Apr. 2025. <span class="badge">TVT</span> <a class="doi" href="https://doi.org/10.1109/TVT.2024.3521000" target="_blank" rel="noopener">[DOI]</a>
+</p>
+</li>
+<li><p>V. A. Nugroho and <span class="me">B. M. Lee</span>*, “GPS-Aided Deep Learning for Beam Prediction and Tracking in UAV mmWave Communication,” <i>IEEE Access</i>, Jul. 2025. <span class="badge">Access</span> <a class="doi" href="https://doi.org/10.1109/ACCESS.2025.3586594" target="_blank" rel="noopener">[DOI]</a>
+</p>
+</li>
+<li><p>M. C. Mayarakaca and <span class="me">B. M. Lee</span>*, “Performance Analysis of UAV-Assisted RF-EH and NOMA for D2D Wireless Sensor Networks with kNN-Based User Selection,” <i>Journal of Communications and Networks</i>, Apr. 2026. <span class="badge">JCN</span> <a class="doi" href="https://doi.org/10.23919/JCN.2025.000090" target="_blank" rel="noopener">[DOI]</a>
+</p>
+</li>
+<li><p>M. C. Mayarakaca and <span class="me">B. M. Lee</span>*, “A Survey on Non-Orthogonal Multiple Access for Unmanned Aerial Vehicle Networks: Machine Learning Approach,” <i>IEEE Access</i>, Apr. 2024. <span class="badge">Access</span> <a class="doi" href="https://doi.org/10.1109/ACCESS.2024.3385860" target="_blank" rel="noopener">[DOI]</a>
+</p>
+</li>
+<li><p>A. C. Pogaku, D.-T. Do*, <span class="me">B. M. Lee</span>*, and N. D. Nguyen, “UAV-Assisted RIS for Future Wireless Communications: A Survey on Optimization and Performance Analysis,” <i>IEEE Access</i>, Feb. 2022. <span class="badge">Access</span> <a class="doi" href="https://doi.org/10.1109/ACCESS.2022.3149054" target="_blank" rel="noopener">[DOI]</a>
+</p>
+</li>
+<li><p>T. V. Tung, T. T. An, and <span class="me">B. M. Lee</span>*, “Joint Resource and Trajectory Optimization for Energy Efficiency Maximization in UAV-Based Networks,” <i>Mathematics</i>, Oct. 2022. <span class="badge">Mathematics</span> <a class="doi" href="https://doi.org/10.3390/math10203840" target="_blank" rel="noopener">[DOI]</a>
+</p>
+</li>
+</ul>
+<h2 id="underwater">5. Underwater IoT and multi-AUV systems</h2>
+<div class="chips"><span class="chip">acoustic channels</span><span class="chip">optical links</span><span class="chip">multi-AUV MARL</span><span class="chip">underwater massive MIMO</span><span class="chip">GNSS-free localization</span></div>
+<p>Underwater networks for offshore infrastructure and ocean monitoring must work with slow, narrowband acoustic links, short-range optical links, and no GNSS. We have developed underwater acoustic channel models and ranging methods for IoT networks, massive MIMO for underwater industrial IoT, AUV navigation for inspection and data acquisition in underwater sensor networks, energy-aware multi-agent reinforcement learning (MARL) for coordinated data collection by multiple AUVs, and low-cost visual communication for diver-assist AUVs. Our surveys cover unmanned underwater vehicles, underwater wireless power and data transfer, and MARL for multi-AUV control. Current directions include establishing communication and localization together, without GNSS, for AUV swarms.
+</p>
+<figure class="fig"><img src="figures/fig-underwater.svg" alt="Underwater networks with surface gateways, AUVs, acoustic and optical links, an underwater massive MIMO array, and seabed sensors" />
+<figcaption><b>Figure 6.</b> Underwater networks: acoustic links connect surface gateways and AUVs; AUVs localize without GNSS and cooperate through multi-agent reinforcement learning to collect data from seabed sensors; an underwater massive MIMO array serves seabed IoT; and a short optical link with wireless power transfer serves a docking station.</figcaption></figure>
+<p><b>Representative publications</b>
+
+</p>
+<ul>
+<li><p><span class="me">B. M. Lee</span>*, “Massive MIMO for Underwater Industrial Internet of Things Networks,” <i>IEEE Internet of Things Journal</i>, Oct. 2021. <span class="badge">IoT-J</span> <a class="doi" href="https://doi.org/10.1109/JIOT.2021.3073197" target="_blank" rel="noopener">[DOI]</a>
+</p>
+</li>
+<li><p>A. Wibisono, H.-K. Song, and <span class="me">B. M. Lee</span>*, “A Survey of Multi-Agent Reinforcement Learning for Cooperative Control in Multi-AUV Systems,” <i>IEEE Access</i>, Sep. 2025. <span class="badge">Access</span> <a class="doi" href="https://doi.org/10.1109/ACCESS.2025.3609457" target="_blank" rel="noopener">[DOI]</a>
+</p>
+</li>
+<li><p>A. Wibisono, H.-K. Song, and <span class="me">B. M. Lee</span>*, “Energy-Aware MARL for Coordinated Data Collection in Multi-AUV Systems,” <i>IEEE Access</i>, Sep. 2025. <span class="badge">Access</span> <a class="doi" href="https://doi.org/10.1109/ACCESS.2025.3606016" target="_blank" rel="noopener">[DOI]</a>
+</p>
+</li>
+<li><p>A. Wibisono, H.-K. Song, and <span class="me">B. M. Lee</span>*, “Low-Cost Visual-Based Communication for Diver-Assist AUVs,” <i>IEEE Sensors Journal</i>, Apr. 2025. <span class="badge">JSEN</span> <a class="doi" href="https://doi.org/10.1109/JSEN.2025.3540073" target="_blank" rel="noopener">[DOI]</a>
+</p>
+</li>
+<li><p>A. Wibisono, Md. J. Piran, H.-K. Song, and <span class="me">B. M. Lee</span>*, “An Autonomous Underwater Vehicle Navigation Technique for Inspection and Data Acquisition in UWSNs,” <i>IEEE Access</i>, Jan. 2024. <span class="badge">Access</span> <a class="doi" href="https://doi.org/10.1109/ACCESS.2024.3353382" target="_blank" rel="noopener">[DOI]</a>
+</p>
+</li>
+<li><p>A. Wibisono, Md. J. Piran, H.-K. Song, and <span class="me">B. M. Lee</span>*, “A Survey on Unmanned Underwater Vehicles: Challenges, Enabling Technologies, and Future Research Directions,” <i>Sensors</i>, Aug. 2023. <span class="badge">Sensors</span> <a class="doi" href="https://doi.org/10.3390/s23177321" target="_blank" rel="noopener">[DOI]</a>
+</p>
+</li>
+<li><p>H. K. Lee and <span class="me">B. M. Lee</span>*, “An Underwater Acoustic Channel Modeling for Internet of Things Networks,” <i>Wireless Personal Communications</i>, Feb. 2021. <span class="badge">WPC</span> <a class="doi" href="https://doi.org/10.1007/s11277-020-07817-x" target="_blank" rel="noopener">[DOI]</a>
+</p>
+</li>
+</ul>
+<h2 id="ai">6. AI-native physical layer and edge intelligence</h2>
+<div class="chips"><span class="chip">modulation classification</span><span class="chip">DL receivers</span><span class="chip">CSI-based beamforming</span><span class="chip">localization</span><span class="chip">transformers</span><span class="chip">federated learning</span></div>
+<p>We augment or replace hand-designed receiver blocks with learned models: robust and efficient automatic modulation classification (AMC), deep-learning denoising and detection for MIMO-NOMA, CSI-based beamforming and localization with multi-task learning and adaptive CSI filtering, and transformer-based hybrid-field channel estimation for XL-MIMO with MIMO-aware patching and spatial&ndash;spectral encoding. Federated learning keeps raw data on the devices while a shared model is trained, as reviewed in our survey of federated learning for mmWave massive MIMO.
+</p>
+<figure class="fig"><img src="figures/fig-aiphy.svg" alt="AI-native physical layer with preprocessing, a shared deep encoder, task heads, and federated learning" />
+<figcaption><b>Figure 7.</b> An AI-native receiver: IQ samples, pilots/CSI, and side information are preprocessed and fed to a shared deep encoder (MIMO-aware patching, spatial&ndash;spectral encoding, and attention) with task heads for AMC, channel estimation, beamforming, localization, and MIMO-NOMA detection; federated learning trains the model at the edge.</figcaption></figure>
+<p><b>Representative publications</b>
+
+</p>
+<ul>
+<li><p>N. M. E. P. Astiti, Z. Ramadhan, M. C. Mayarakaca, and <span class="me">B. M. Lee</span>*, “MIMO-Aware Patching Transformer With Spatial–Spectral Encoding for Hybrid-Field Channel Estimation in XL-MIMO Systems,” <i>IEEE Internet of Things Journal</i>, Dec. 2026. <span class="badge">IoT-J</span> <a class="doi" href="https://doi.org/10.1109/JIOT.2026.3733353" target="_blank" rel="noopener">[DOI]</a>
+</p>
+</li>
+<li><p>T. T. An, A. Argyriou, A. A. Puspitasari, S. L. Cotton, and <span class="me">B. M. Lee</span>*, “Efficient Automatic Modulation Classification for Next-Generation Wireless Networks,” <i>IEEE Transactions on Green Communications and Networking</i>, Jan. 2026. <span class="badge">TGCN</span> <a class="doi" href="https://doi.org/10.1109/TGCN.2025.3574278" target="_blank" rel="noopener">[DOI]</a>
+</p>
+</li>
+<li><p>M. A. K. Respati and <span class="me">B. M. Lee</span>*, “CSI-Based Beamforming and Localization for Massive MIMO Using Deep Learning,” <i>Journal of Communications and Networks</i>, Apr. 2026. <span class="badge">JCN</span> <a class="doi" href="https://doi.org/10.23919/JCN.2025.000099" target="_blank" rel="noopener">[DOI]</a>
+</p>
+</li>
+<li><p>M. A. K. Respati and <span class="me">B. M. Lee</span>*, “Multi-Task Deep Learning with Adaptive CSI Filtering for Joint Beamforming and Localization,” <i>IEEE Access</i>, Dec. 2025. <span class="badge">Access</span> <a class="doi" href="https://doi.org/10.1109/ACCESS.2025.3637036" target="_blank" rel="noopener">[DOI]</a>
+</p>
+</li>
+<li><p>M. C. Mayarakaca and <span class="me">B. M. Lee</span>*, “Deep Learning-Based Two-Step Denoising and Detection for MIMO-NOMA under Imperfect Conditions,” <i>IEEE Communications Letters</i>, Aug. 2025. <span class="badge">IEEE CL</span> <a class="doi" href="https://doi.org/10.1109/LCOMM.2025.3578081" target="_blank" rel="noopener">[DOI]</a>
+</p>
+</li>
+<li><p>V. A. Nugroho and <span class="me">B. M. Lee</span>*, “A Survey of Federated Learning for mmWave Massive MIMO,” <i>IEEE Internet of Things Journal</i>, Aug. 2024. <span class="badge">IoT-J</span> <a class="doi" href="https://doi.org/10.1109/JIOT.2024.3397302" target="_blank" rel="noopener">[DOI]</a>
+</p>
+</li>
+<li><p>M. A. K. Respati and <span class="me">B. M. Lee</span>*, “A Survey on Machine Learning Enhanced Integrated Sensing and Communication Systems: Architectures, Algorithms, and Applications,” <i>IEEE Access</i>, Nov. 2024. <span class="badge">Access</span> <a class="doi" href="https://doi.org/10.1109/ACCESS.2024.3501363" target="_blank" rel="noopener">[DOI]</a>
+</p>
+</li>
+<li><p>T. T. An and <span class="me">B. M. Lee</span>*, “Robust Automatic Modulation Classification in Low Signal to Noise Ratio,” <i>IEEE Access</i>, Jan. 2023. <span class="badge">Access</span> <a class="doi" href="https://doi.org/10.1109/ACCESS.2023.3238995" target="_blank" rel="noopener">[DOI]</a>
+</p>
+</li>
+</ul>
+<h2 id="earlier">Earlier research (2004&ndash;2016)</h2>
+<p>At UC Irvine and in industry, Prof. Lee worked on PAPR reduction and power-amplifier linearization for OFDM and MIMO-OFDM, impulse-postfix OFDM, spectrum-mask-aware guard-band design for cognitive radio, energy-efficient base stations with large-scale antenna systems (GreenTouch LSAS), self-organizing networks and femtocells for IEEE 802.16m, and Wi-Fi Display (Miracast R2) and the Device Provisioning Protocol in the Wi-Fi Alliance. See the <a href="patents.html">patents and standard contributions</a> for details.
+</p>
+</td>
+</tr>
+</table>
+</body>
+</html>
